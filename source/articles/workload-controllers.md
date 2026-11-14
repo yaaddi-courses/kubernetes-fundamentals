@@ -55,7 +55,7 @@ Here is what Kubernetes does with it:
 3. If you delete one pod, the ReplicaSet starts a replacement within seconds, so the count returns to 3.
 4. If you change the image to `shop/web:1.5`, the Deployment creates a second ReplicaSet and shifts the pods across.
 
-Let's count that update. With 3 replicas and the default rule, which allows 1 extra pod and 1 unavailable at a time, the sequence goes like this. Start 1 new pod, so there are 4 in all. Stop 1 old pod, so there are 3 in all, 1 of them new. Repeat until 3 are new and 0 are old. At every moment, at least 2 pods serve traffic. To go back, you use `kubectl rollout undo deployment/shop-web`.
+Let's count that update. With 3 replicas and the default rule (25 percent extra and 25 percent unavailable, which rounds to 1 extra pod and 0 unavailable), the sequence goes like this. Start 1 new pod, so there are 4 in all. Stop 1 old pod, so there are 3 in all, 1 of them new. Repeat until 3 are new and 0 are old. At every moment, at least 3 pods serve traffic. To go back, you use `kubectl rollout undo deployment/shop-web`.
 
 Use this table to choose among the four:
 

@@ -55,7 +55,7 @@ Here is what happens:
 
 1. At 2:00 every night, the CronJob creates a Job from the template.
 2. The Job starts one pod, which executes `backup.sh`. If it exits with success, the Job is done.
-3. If the pod fails, the Job retries up to 2 more times (`backoffLimit: 2`).
+3. If the pod fails, `restartPolicy: Never` stops it from restarting in place, so the Job counts the failure and starts a new pod, up to 2 more times (`backoffLimit: 2`).
 4. If last night's backup is still going at 2:00, `Forbid` skips the new one.
 5. The three most recent successful Jobs are kept, so their logs can be read.
 

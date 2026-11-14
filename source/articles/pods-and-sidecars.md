@@ -53,7 +53,7 @@ Let's read it:
 1. The pod has two containers, `app` and `log-shipper`.
 2. Both mount the same temporary storage, named `logs`. The application writes its log files there, and the shipper reads them.
 3. Both share the pod's network address and always land on the same node.
-4. If the node fails, both are replaced together on another node.
+4. If the node fails, a bare pod like this is not rescheduled by itself. A controller, covered in a later article, creates the replacement pod with both containers.
 
 Now count the resources. Suppose the app needs 500 millicores and the sidecar 100. Together the pod uses 600 millicores, which is 0.6 of a core. A node with 4 cores, which is 4,000 millicores, can hold at most 6 such pods: 4,000 divided by 600 is 6.67, rounded down to 6. That is before counting the node's own overhead.
 

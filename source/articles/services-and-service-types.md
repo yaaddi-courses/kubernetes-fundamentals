@@ -27,7 +27,7 @@ It is simple and needs no cloud features, so it is common in test clusters. The 
 ## LoadBalancer {#loadbalancer}
 LoadBalancer is the second answer. It asks the cloud provider to create a real external load balancer with an internet-facing address, and to send its traffic to the Service. On a cloud platform, it is the straightforward way to put an application on the internet. It builds on the other two types: the provider's balancer sends traffic to the nodes, and the Service spreads it across the pods.
 
-There is a cost to remember. Each LoadBalancer Service usually creates its own cloud load balancer, billed by the hour. Fifty of them would be expensive, which is one reason to share a single entry point through an ingress.
+There is a cost to remember. Each LoadBalancer Service usually creates its own cloud load balancer, billed by the hour, which adds up to a monthly charge (the example below assumes 20 dollars a month). Fifty of them would be expensive, which is one reason to share a single entry point through an ingress.
 
 ## A worked example {#example}
 Let's write a Service for the web pods:

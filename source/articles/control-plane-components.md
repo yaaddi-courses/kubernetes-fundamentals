@@ -43,7 +43,7 @@ Step by step:
 4. The kubelet on each chosen node sees the assignment and asks the container runtime to pull the image and start the container.
 5. The kubelets report back that the containers are up. The second command shows them with the status `Running`.
 
-Notice the pattern. The API server is the hub, and no component talks to another directly. Each one reads from it and writes to it.
+Notice the pattern. The API server is the hub, and components talk to each other only through it (the kubelet also calls its node's container runtime directly). Each one reads from it and writes to it.
 
 The failure cases show why the work is split this way. If the scheduler is down for a few minutes, existing workloads keep going, but new ones wait without a node. If one kubelet dies, only its own node is affected. If etcd is lost, the whole cluster loses its memory, so it is replicated and backed up. A typical safe setup is three etcd copies, which survive the loss of one because the remaining two are still a majority, plus a nightly snapshot kept elsewhere.
 
@@ -56,4 +56,4 @@ Another slip is never backing up etcd. It feels like an advanced topic, until th
 - `kubectl` sends requests to the API server, which is the only door into the cluster.
 - etcd stores all of the cluster state. Back it up.
 - The scheduler chooses a node, and the kubelet on that node starts the container through the container runtime.
-- Components never talk to each other directly. They watch the API server.
+- Components talk to each other only through the API server, which they watch. The kubelet's call to the container runtime is the exception.

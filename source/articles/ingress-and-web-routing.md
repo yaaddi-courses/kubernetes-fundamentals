@@ -23,7 +23,7 @@ Now we can say what an Ingress is. It is an object that holds HTTP routing rules
 Keep one point in mind. An Ingress object is only a set of rules, and it does not move any traffic by itself.
 
 ## Ingress controller {#ingress-controller}
-Something has to carry out the rules, and that is the Ingress controller. It reads the Ingress objects and sends real traffic where the rules say. It is a program, usually a reverse proxy such as NGINX, Traefik or HAProxy, working in the cluster behind a single public address. Kubernetes does not include one by default, so you install one. Without it, Ingress objects have no effect.
+Something has to carry out the rules, and that is the Ingress controller. It reads the Ingress objects and sends real traffic where the rules say. It is a program, usually a reverse proxy (a server that receives requests and forwards them to other servers) such as NGINX, Traefik or HAProxy, working in the cluster behind a single public address. Kubernetes does not include one by default, so you install one. Without it, Ingress objects have no effect.
 
 When the rules change, the controller reloads its configuration without interrupting traffic.
 

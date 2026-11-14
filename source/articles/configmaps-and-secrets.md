@@ -14,7 +14,7 @@ A ConfigMap holds an application's configuration apart from its container image.
 A pod can use it in two ways: as environment variables, or as files mounted into the container's file system. The two behave differently when you edit the ConfigMap. Mounted files update in place after a short delay. Environment variables are read only when the pod starts, so the pod needs a restart to see a new value.
 
 ## Secret {#secret}
-A Secret looks like a ConfigMap, but it is meant for sensitive values: passwords, tokens and keys. Kubernetes handles it with more care so that it does not sit in plain view. You use it in the same two ways, as environment variables or as mounted files. Kubernetes can restrict who may read Secrets, keeps them out of ordinary listings and sends them only to the nodes that need them.
+A Secret looks like a ConfigMap, but it is meant for sensitive values: passwords, tokens and keys. You use it in the same two ways, as environment variables or as mounted files. Kubernetes can restrict who may read Secrets and sends them only to the nodes that need them. Secrets are not hidden, though: `kubectl get secrets` still lists them, and their values are only encoded.
 
 Here is a warning you should remember. By default, the values in a Secret are only encoded with base64, and that is not encryption. Anyone who can read the Secret object can decode it. For real protection, turn on encryption at rest for etcd, limit who can read Secrets with access rules, and consider an external secret store.
 
@@ -68,7 +68,7 @@ Y2hhbmdlLW1lLWV4YW1wbGU=
 
 Anyone can reverse that with `base64 --decode`, so the encoding is not protection. Real protection comes from restricting access.
 
-Now count the benefit. A team with 3 environments and no ConfigMap needs 3 images that differ in a few settings, and every change means a build, a test and a release, perhaps 30 minutes. With a ConfigMap, it is 1 image and a 1-minute edit. Over 20 settings changes a year, you save about 10 hours.
+Now count the benefit. A team with 3 environments and no ConfigMap needs 3 images that differ in a few settings, and say every change means a build, a test and a release, about 30 minutes (an assumed figure). With a ConfigMap, it is 1 image and a 1-minute edit. Over 20 settings changes a year, that assumption saves about 10 hours (20 changes times 29 minutes).
 
 The README helps too. It lists the keys: `LOG_LEVEL` (one of debug, info, warn), `DB_HOST` (the database Service name) and `DB_PASSWORD` (from the Secret `shop-secret`). A new engineer can prepare a test environment in minutes.
 

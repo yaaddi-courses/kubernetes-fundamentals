@@ -42,9 +42,9 @@ Let's compare two ways to operate a shop whose product has three kinds of contai
 | Traffic doubles | A person starts more by hand | The system adds copies when told the rule |
 | New version | A person stops and starts, with a short gap | A gradual replacement, one at a time |
 
-Now put numbers on it. Say the product needs 12 containers spread over 4 nodes, so each node holds 3. One node fails, and 3 containers vanish. Kubernetes notices within about a minute and starts 3 replacements on the 3 healthy nodes. Those nodes now carry 4 each, because 3 + 1 = 4, and 3 nodes with 4 containers make the full 12 again. The product dips briefly and keeps working.
+Now put numbers on it. Say the product needs 12 containers spread over 4 nodes, so each node holds 3. One node fails, and 3 containers vanish. With default settings, Kubernetes waits about 5 minutes before it treats the pods on an unreachable node as lost, then starts 3 replacements on the 3 healthy nodes. Those nodes now carry 4 each, because 3 + 1 = 4, and 3 nodes with 4 containers make the full 12 again. The product dips briefly and keeps working.
 
-By hand, someone has to wake up, log in, find the lost containers and start them again, perhaps 30 minutes at night. If the product earns 600 dollars an hour, half an hour costs 300 dollars for a single failure. Orchestration shrinks that gap to about a minute.
+By hand, someone has to wake up, log in, find the lost containers and start them again, perhaps 30 minutes at night. If the product earns 600 dollars an hour, half an hour costs 300 dollars for a single failure. Orchestration shrinks that gap to a few minutes, and nobody has to wake up.
 
 ## A common mistake {#mistake}
 A common slip is adopting Kubernetes because it is fashionable, for a small system that Docker alone could handle. Both the learning cost and the running cost are real.
