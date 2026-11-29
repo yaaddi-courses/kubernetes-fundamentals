@@ -91,5 +91,6 @@
     "Pod Disruption Budgets",
     "Common Kubernetes Anti-Patterns",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "kubernetes-fundamentals.yaaddi"
 }
