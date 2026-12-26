@@ -1,6 +1,6 @@
 # Choosing nodes: affinity, taints and tolerations
 
-**Covers:** Node affinity, Taint, Toleration
+**Covers:** Node affinity, Taint, Toleration, NoExecute
 
 ## Where a pod lands is not always up to the scheduler {#overview}
 Left alone, the scheduler places a pod on any node with enough free resources. Most of the time that is what you want. Sometimes it is not. A pod that needs a fast disk should go to the nodes that have one, and a machine reserved for a special job should not fill up with ordinary pods. Kubernetes gives you two opposite tools for this: one attracts pods to nodes, and the other repels them. Let's look at both, and then at how they work together.
@@ -17,6 +17,9 @@ The effect decides how strong the repulsion is:
 - `NoSchedule` stops new pods from being placed on the node.
 - `PreferNoSchedule` makes the scheduler avoid the node where it can.
 - `NoExecute` also removes pods already there that do not tolerate the mark.
+
+## NoExecute {#noexecute}
+NoExecute is the strongest taint effect. It blocks new pods and also removes running pods that have no matching toleration. A toleration can set how long a pod may stay first.
 
 ## Toleration {#toleration}
 A toleration is a declaration on a pod that lets it ignore a matching taint. Here is the part that trips people up: a toleration does not attract the pod to the node. It only lifts the ban. A toleration says "I am allowed", while affinity says "I want".

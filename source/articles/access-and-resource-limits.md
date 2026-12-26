@@ -1,6 +1,6 @@
 # Access control and limits
 
-**Covers:** RBAC, RoleBindings, ResourceQuota, PodDisruptionBudget, PDB
+**Covers:** RBAC, RoleBindings, RoleBinding, ResourceQuota, PodDisruptionBudget, PDB
 
 ## Sharing a cluster safely {#overview}
 A cluster is rarely yours alone. Developers, tools and automated jobs all talk to the same API, and several teams place their workloads side by side. As soon as that happens, three questions come up. Who may do what? How much of the cluster may each team use? And how can someone maintain a machine without taking an application down? Kubernetes answers each question with its own object, and we will take them in that order.

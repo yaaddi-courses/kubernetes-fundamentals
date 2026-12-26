@@ -24,23 +24,23 @@ ClusterIP,"The default Service type -- gives pods a stable address that's reacha
 NodePort,"A Service type that opens the same port on every node in the cluster, making the service reachable from outside using any node's address.",https://kubernetes.io/docs/concepts/services-networking/service/,82,services-and-service-types#nodeport
 LoadBalancer,"A Service type that asks the cloud provider for a real external, internet-facing address -- the option for exposing something to the public internet.",https://kubernetes.io/docs/concepts/services-networking/service/,81,services-and-service-types#loadbalancer
 Cluster DNS,"Kubernetes' built-in DNS system that lets one pod reach another by a stable name -- typically a Service's name -- instead of by IP address, since a pod's IP can change whenever it restarts or moves to a different node.",https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/,87,cluster-dns#cluster-dns
-Ingress,"An object that defines HTTP routing rules for external traffic coming into a cluster, based on things like hostname or URL path.",https://kubernetes.io/docs/concepts/services-networking/ingress/,18,ingress-and-web-routing#ingress
-Ingress controller,"The component that actually reads an Ingress object's routing rules and implements them, sending real traffic where it says to.",https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/,92,ingress-and-web-routing#ingress-controller
+Ingress,"An object that defines HTTP routing rules for external traffic coming into a cluster, based on things like hostname or URL path (feature-frozen and superseded by Gateway API for new setups).",https://kubernetes.io/docs/concepts/services-networking/ingress/,18,ingress-and-web-routing#ingress
+Ingress controller,"The component that reads Ingress objects and sends traffic where they say (such as Traefik, HAProxy or Cilium; community ingress-nginx retired in March 2026).",https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/,92,ingress-and-web-routing#ingress-controller
 ConfigMap,"An object that holds an app's configuration separately from its container image, so you can change a setting without rebuilding or redeploying anything.",https://kubernetes.io/docs/concepts/configuration/configmap/,96,configmaps-and-secrets#configmap
-Secret,"Like a ConfigMap, but for sensitive values like passwords, tokens, and keys -- handled with more care so they don't sit in plain regular configuration.",https://kubernetes.io/docs/concepts/configuration/secret/,101,configmaps-and-secrets#secret
+Secret,"Like a ConfigMap, but for passwords, tokens and keys. Values are only base64-encoded unless encryption at rest is turned on.",https://kubernetes.io/docs/concepts/configuration/secret/,101,configmaps-and-secrets#secret
 Volume,"Storage attached to a pod that outlives a single container restart -- without one, anything a container wrote to its own local disk is wiped when it restarts.",https://kubernetes.io/docs/concepts/storage/volumes/,111,storage-volumes-and-claims#volume
 PersistentVolume,"A piece of real storage that already exists and is available in the cluster, ready for a pod to claim and use.",https://kubernetes.io/docs/concepts/storage/persistent-volumes/,116,storage-volumes-and-claims#persistentvolume
 PersistentVolumeClaim,"A pod's request for storage -- separate from the PersistentVolume itself, which is the actual storage that fulfills that request.",https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims,116,storage-volumes-and-claims#persistentvolumeclaim
 StorageClass,"A setup that lets Kubernetes create storage automatically the moment a claim needs it, instead of an admin having to pre-provision volumes by hand.",https://kubernetes.io/docs/concepts/storage/storage-classes/,121,storage-volumes-and-claims#storageclass
 Namespace,"A logical space inside one cluster that lets different teams, environments, or projects share it without their objects colliding or interfering.",https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/,52,workload-controllers#namespace
-Label,"A key-value tag attached to a Kubernetes object (like a pod), used to identify and organize it -- almost every other Kubernetes feature builds on this tagging system.",https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,117,labels-and-selectors#label
+Label,"A key-value tag attached to a Kubernetes object (like a pod), used to identify and organize it -- almost every other Kubernetes feature builds on this tagging system.",https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,137,labels-and-selectors#label
 Selector,A query that finds Kubernetes objects by matching the labels attached to them.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,137,labels-and-selectors#selector
 Node affinity,"A rule that attracts a pod toward certain nodes when the scheduler places it, based on labels on those nodes.",https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity,141,affinity-taints-tolerations#node-affinity
 Taint,"A marker on a node that repels pods away from it, unless a pod explicitly carries a matching toleration -- the opposite effect of node affinity.",https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#taint
 Toleration,A setting on a pod that lets it ignore a specific taint and be scheduled onto that node anyway.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#toleration
-Liveness probe,"A recurring check that confirms a pod is still alive and working -- if it fails, Kubernetes restarts the pod.",https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/,147,probes-and-autoscaling#liveness-probe
-Readiness probe,"A check that confirms a pod is ready to accept real traffic -- until it passes, Kubernetes won't send requests to that pod.",https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/,147,probes-and-autoscaling#readiness-probe
-Startup probe,"A check that runs before the liveness and readiness probes, giving a slow-booting app enough time to start before the other probes begin judging it.",https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/,146,probes-and-autoscaling#startup-probe
+Liveness probe,"A recurring check that a container is still working -- if it keeps failing, the kubelet restarts that container.",https://kubernetes.io/docs/concepts/workloads/pods/probes/,147,probes-and-autoscaling#liveness-probe
+Readiness probe,"A check that confirms a pod is ready to accept real traffic -- until it passes, Kubernetes won't send requests to that pod.",https://kubernetes.io/docs/concepts/workloads/pods/probes/,147,probes-and-autoscaling#readiness-probe
+Startup probe,"A check that runs before the liveness and readiness probes, giving a slow-booting app enough time to start before the other probes begin judging it.",https://kubernetes.io/docs/concepts/workloads/pods/probes/,146,probes-and-autoscaling#startup-probe
 Manifest,A YAML file that describes the state you want a cluster to be in -- not a sequence of commands -- which kubectl apply then works out how to achieve.,https://kubernetes.io/docs/concepts/overview/working-with-objects/,157,manifests-and-packaging-tools#manifest
 Helm,"A packaging tool that bundles a set of Kubernetes manifests into a single reusable, configurable chart, so you can install a whole app with one command instead of applying many YAML files by hand.",https://helm.sh/,161,manifests-and-packaging-tools#helm
 Helm chart,"A reusable, configurable package of Kubernetes manifests created with Helm, used to install or upgrade a whole application in one step.",https://helm.sh/docs/topics/charts/,162,manifests-and-packaging-tools#helm-chart
@@ -50,47 +50,104 @@ Rollback,"Undoing a rolling update and returning to the previous working version
 RBAC,"Role-Based Access Control -- the system that grants specific cluster permissions to users or service accounts through defined roles, instead of giving everyone full access.",https://kubernetes.io/docs/reference/access-authn-authz/rbac/,181,access-and-resource-limits#rbac
 ResourceQuota,"A cap on the total resources (like CPU and memory) a whole namespace is allowed to use, so one team can't starve out everyone else sharing the cluster.",https://kubernetes.io/docs/concepts/policy/resource-quotas/,186,access-and-resource-limits#resourcequota
 PodDisruptionBudget,"A rule that limits how many pods of a workload can go down at once during a voluntary disruption, like planned node maintenance, protecting its overall availability.",https://kubernetes.io/docs/concepts/workloads/pods/disruptions/,191,access-and-resource-limits#poddisruptionbudget
-IP,Internet Protocol address: the number that identifies a device or pod on a network.,,,services-and-service-types#ip
-IPs,Internet Protocol addresses: the numbers that identify devices or pods on a network.,,,services-and-service-types#ips
+IP,Internet Protocol address: the number that identifies a device or pod on a network.,,77,services-and-service-types#ip
+IPs,Internet Protocol addresses: the numbers that identify devices or pods on a network.,,77,services-and-service-types#ips
 YAML,"A human-readable text format for configuration, used for Kubernetes manifests.",,,manifests-and-packaging-tools#yaml
 CPU,Central processing unit: the processor that executes a program's instructions.,,,pods-and-sidecars#cpu
-DNS,Domain Name System: the service that turns names into IP addresses.,,,cluster-dns#dns
-CoreDNS,The DNS server that runs inside a Kubernetes cluster so pods and Services can find each other by name.,https://kubernetes.io/docs/tasks/administer-cluster/coredns/,,cluster-dns#coredns
-HPA,Horizontal Pod Autoscaler: adds or removes pods automatically as load changes.,https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/,,probes-and-autoscaling#hpa
-ConfigMaps,Kubernetes objects that hold non-secret configuration for pods.,https://kubernetes.io/docs/concepts/configuration/configmap/,,configmaps-and-secrets#configmap
-PV,PersistentVolume: a piece of storage in the cluster that outlives any one pod.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,,storage-volumes-and-claims#pv
-PVC,PersistentVolumeClaim: a pod's request for storage from a PersistentVolume.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,,storage-volumes-and-claims#pvc
-StatefulSets,Kubernetes objects that run pods needing stable names and their own storage.,https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/,,workload-controllers#statefulset
-DaemonSets,Kubernetes objects that run one copy of a pod on every node.,https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/,,workload-controllers#daemonset
-ReplicaSets,Kubernetes objects that keep a set number of identical pods running.,https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/,,workload-controllers#replicaset
-CronJobs,Kubernetes objects that run a Job on a repeating schedule.,https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/,,jobs-and-cronjobs#cronjob
-ResourceQuotas,Kubernetes objects that cap how many resources a namespace may use.,https://kubernetes.io/docs/concepts/policy/resource-quotas/,,access-and-resource-limits#resourcequota
-PDB,PodDisruptionBudget: a limit on how many pods of an app may be down at once during planned maintenance.,https://kubernetes.io/docs/concepts/workloads/pods/disruptions/,,access-and-resource-limits#pdb
-PDBs,PodDisruptionBudgets: limits on how many pods of an app may be down at once during planned maintenance.,https://kubernetes.io/docs/concepts/workloads/pods/disruptions/,,access-and-resource-limits#pdb
-RoleBindings,Kubernetes objects that give a user or service account the permissions of a Role.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,,access-and-resource-limits#rolebindings
-HTTP,HyperText Transfer Protocol: the protocol web browsers and servers use to exchange pages and data.,,,ingress-and-web-routing#http
-HTTPS,HTTP carried over an encrypted connection.,,,ingress-and-web-routing#http
-MAC,Media access control address: the hardware address of a network card.,,,cluster-dns#mac
+DNS,Domain Name System: the service that turns names into IP addresses.,,87,cluster-dns#dns
+CoreDNS,The DNS server that runs inside a Kubernetes cluster so pods and Services can find each other by name.,https://kubernetes.io/docs/tasks/administer-cluster/coredns/,87,cluster-dns#coredns
+HPA,Horizontal Pod Autoscaler: adds or removes pods automatically as load changes.,https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/,152,probes-and-autoscaling#hpa
+ConfigMaps,Kubernetes objects that hold non-secret configuration for pods.,https://kubernetes.io/docs/concepts/configuration/configmap/,97,configmaps-and-secrets#configmap
+PV,PersistentVolume: a piece of storage in the cluster that outlives any one pod.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,117,storage-volumes-and-claims#pv
+PVC,PersistentVolumeClaim: a pod's request for storage from a PersistentVolume.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,117,storage-volumes-and-claims#pvc
+StatefulSets,Kubernetes objects that run pods needing stable names and their own storage.,https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/,62,workload-controllers#statefulset
+DaemonSets,Kubernetes objects that run one copy of a pod on every node.,https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/,67,workload-controllers#daemonset
+ReplicaSets,Kubernetes objects that keep a set number of identical pods running.,https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/,52,workload-controllers#replicaset
+CronJobs,Kubernetes objects that run a Job on a repeating schedule.,https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/,72,jobs-and-cronjobs#cronjob
+ResourceQuotas,Kubernetes objects that cap how many resources a namespace may use.,https://kubernetes.io/docs/concepts/policy/resource-quotas/,187,access-and-resource-limits#resourcequota
+PDB,PodDisruptionBudget: a limit on how many pods of an app may be down at once during planned maintenance.,https://kubernetes.io/docs/concepts/workloads/pods/disruptions/,192,access-and-resource-limits#pdb
+PDBs,PodDisruptionBudgets: limits on how many pods of an app may be down at once during planned maintenance.,https://kubernetes.io/docs/concepts/workloads/pods/disruptions/,192,access-and-resource-limits#pdb
+RoleBindings,Kubernetes objects that give a user or service account the permissions of a Role.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,182,access-and-resource-limits#rolebindings
+HTTP,HyperText Transfer Protocol: the protocol web browsers and servers use to exchange pages and data.,,92,ingress-and-web-routing#http
+HTTPS,HTTP carried over an encrypted connection.,,,ingress-and-web-routing#https
+MAC,Media access control address: the hardware address of a network card.,,87,cluster-dns#mac
 URI,"Uniform resource identifier: a string that names a resource, such as a web address.",,,ingress-and-web-routing#uri
 L7,"Layer 7: the application layer of the network stack, where HTTP lives.",,,ingress-and-web-routing#l7
-README,A file that explains what a project is and how to use it.,,,configmaps-and-secrets#readme
-UIs,User interfaces: the screens and controls people use to work with software.,,5,what-kubernetes-is#uis
-CSV,Comma-separated values: a plain-text table format where each line is a row.,,160,manifests-and-packaging-tools#csv
+README,A file that explains what a project is and how to use it.,,102,configmaps-and-secrets#readme
+UIs,User interfaces: the screens and controls people use to work with software.,,,what-kubernetes-is#uis
+CSV,Comma-separated values: a plain-text table format where each line is a row.,,,manifests-and-packaging-tools#csv
 Clusters,Groups of machines that Kubernetes manages together as one system.,https://kubernetes.io/docs/concepts/overview/components/,11,what-kubernetes-is#cluster
 Control-plane,The Kubernetes components that decide where pods run and keep the cluster in its desired state.,https://kubernetes.io/docs/concepts/overview/components/,11,what-kubernetes-is#control-plane
 Nodes,The worker machines in a Kubernetes cluster where pods actually run.,https://kubernetes.io/docs/concepts/architecture/nodes/,12,what-kubernetes-is#node
 Pods,The smallest deployable units in Kubernetes: one or more containers sharing network and storage.,https://kubernetes.io/docs/concepts/workloads/pods/,21,pods-and-sidecars#pod
 Deployments,Kubernetes objects that keep a set number of identical pods running and roll out updates.,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,56,workload-controllers#deployment
 Services,Kubernetes objects that give a set of pods one stable address and load-balance across them.,https://kubernetes.io/docs/concepts/services-networking/service/,71,services-and-service-types#service
-Secrets,Kubernetes objects that hold sensitive data such as passwords and tokens.,https://kubernetes.io/docs/concepts/configuration/secret/,101,configmaps-and-secrets#secret
+Secrets,Kubernetes objects that hold sensitive data such as passwords and tokens.,https://kubernetes.io/docs/concepts/configuration/secret/,,configmaps-and-secrets#secret
 Volumes,Storage attached to a pod that can outlive individual containers.,https://kubernetes.io/docs/concepts/storage/volumes/,111,storage-volumes-and-claims#volume
 Namespaces,Named partitions that divide one cluster into separate virtual areas.,https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/,52,workload-controllers#namespace
-Labeling,Attaching key-value tags to Kubernetes objects so they can be grouped and selected.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,117,labels-and-selectors#labeling
-Labels,Key-value tags attached to Kubernetes objects so they can be grouped and selected.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,117,labels-and-selectors#label
-Selectors,Queries that pick Kubernetes objects by their labels.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,137,labels-and-selectors#selector
-Taints,Marks on a node that repel pods unless the pod tolerates them.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#taint
+Labeling,Attaching key-value tags to Kubernetes objects so they can be grouped and selected.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,137,labels-and-selectors#labeling
+Labels,Key-value tags attached to Kubernetes objects so they can be grouped and selected.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,,labels-and-selectors#label
+Selectors,Queries that pick Kubernetes objects by their labels.,https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/,,labels-and-selectors#selector
+Taints,Marks on a node that repel pods unless the pod tolerates them.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,,affinity-taints-tolerations#taint
 Tolerations,Settings on a pod that let it be scheduled onto nodes with matching taints.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#toleration
-Readiness probes,Health checks that tell Kubernetes when a container is ready to receive traffic.,https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/,147,probes-and-autoscaling#readiness-probe
+Readiness probes,Health checks that tell Kubernetes when a container is ready to receive traffic.,https://kubernetes.io/docs/concepts/workloads/pods/probes/,147,probes-and-autoscaling#readiness-probe
 Manifests,YAML files that describe the Kubernetes objects you want to exist.,https://kubernetes.io/docs/concepts/overview/working-with-objects/,157,manifests-and-packaging-tools#manifest
 Rolling updates,Updates that replace pods a few at a time so the app stays available.,https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/,56,rolling-updates-and-rollbacks#rolling-update
 Rollbacks,Returning a Deployment to a previous working version after a bad update.,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,57,rolling-updates-and-rollbacks#rollback
+Container,"A running program packaged with what it needs, isolated from others on the same machine.",https://kubernetes.io/docs/concepts/containers/,1,containers-and-images#container
+Containers,"Running programs packaged with what they need, isolated from each other.",https://kubernetes.io/docs/concepts/containers/,1,containers-and-images#containers
+Container image,The read-only package from which containers are started.,https://kubernetes.io/docs/concepts/containers/images/,6,containers-and-images#container-image
+Image,Short for container image: the package a container is started from.,https://kubernetes.io/docs/concepts/containers/images/,2,containers-and-images#image
+Images,Container images: the packages containers are started from.,https://kubernetes.io/docs/concepts/containers/images/,2,containers-and-images#images
+Dockerfile,A text recipe with the steps for building a container image.,https://docs.docker.com/reference/dockerfile/,6,containers-and-images#dockerfile
+Dockerfiles,Text recipes with the steps for building container images.,https://docs.docker.com/reference/dockerfile/,6,containers-and-images#dockerfiles
+Request,The CPU or memory a container asks to have reserved; also a message sent to a server.,https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/,17,requests-and-limits#request
+Requests,The CPU or memory containers ask to have reserved; also messages sent to a server.,https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/,16,requests-and-limits#requests
+Limit,"A cap; for a container, the most CPU or memory it may use.",https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/,126,requests-and-limits#limit
+Limits,"Caps; for containers, the most CPU or memory each may use.",https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/,126,requests-and-limits#limits
+LimitRange,A namespace rule that sets default and allowed resource values for each container.,https://kubernetes.io/docs/concepts/policy/limit-range/,381,requests-and-limits#limitrange
+OOMKilled,A container was stopped because it ran out of memory.,https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/,366,requests-and-limits#oomkilled
+Workload,"An application running on the cluster, managed as one thing.",https://kubernetes.io/docs/concepts/workloads/,61,workloads-and-replicas#workload
+Workloads,Applications running on the cluster.,https://kubernetes.io/docs/concepts/workloads/,11,workloads-and-replicas#workloads
+Controller,A control loop that keeps the cluster matching the desired state.,https://kubernetes.io/docs/concepts/architecture/controller/,51,workloads-and-replicas#controller
+Controllers,Control loops that keep the cluster matching the desired state.,https://kubernetes.io/docs/concepts/architecture/controller/,136,workloads-and-replicas#controllers
+Replica,One of several identical copies of a pod.,https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/,197,workloads-and-replicas#replica
+Replicas,Identical copies of a pod.,https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/,350,workloads-and-replicas#replicas
+Job,A Kubernetes object for a task that runs until it completes.,https://kubernetes.io/docs/concepts/workloads/controllers/job/,286,workloads-and-replicas#job
+Jobs,Kubernetes objects for tasks that run until they complete.,https://kubernetes.io/docs/concepts/workloads/controllers/job/,286,workloads-and-replicas#jobs
+Pending,A pod phase: accepted by the cluster but not running yet.,https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/,47,pod-states-and-debugging#pending
+Succeeded,A pod phase: all containers finished successfully and will not restart.,https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/,46,pod-states-and-debugging#succeeded
+CrashLoopBackOff,"A container keeps crashing, and Kubernetes waits longer before each restart.",https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/,369,pod-states-and-debugging#crashloopbackoff
+ImagePullBackOff,"The image cannot be downloaded, and Kubernetes is waiting to retry.",https://kubernetes.io/docs/concepts/containers/images/,369,pod-states-and-debugging#imagepullbackoff
+Probe,A recurring health check the kubelet runs on a container.,https://kubernetes.io/docs/concepts/workloads/pods/probes/,146,pod-states-and-debugging#probe
+Probes,Recurring health checks the kubelet runs on containers.,https://kubernetes.io/docs/concepts/workloads/pods/probes/,146,pod-states-and-debugging#probes
+Metrics,"Measurements over time, such as CPU or memory use.",https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/,151,pod-states-and-debugging#metrics
+Desired state,What you declare the cluster should contain; controllers work to match it.,https://kubernetes.io/docs/concepts/overview/working-with-objects/,26,declarative-config-words#desired-state
+Declarative,Describing the result you want instead of listing the steps.,https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/,156,declarative-config-words#declarative
+Templating,Filling blanks in a file from a list of values.,https://helm.sh/docs/chart_template_guide/,161,declarative-config-words#templating
+Chart,Helm's package of manifest templates and default values.,https://helm.sh/docs/topics/charts/,162,declarative-config-words#chart
+Charts,Helm's packages of manifest templates and default values.,https://helm.sh/docs/topics/charts/,161,declarative-config-words#charts
+Patch,A small change applied on top of a complete file.,https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/,166,declarative-config-words#patch
+Patches,Small changes applied on top of complete files.,https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/,151,declarative-config-words#patches
+Base64,"A way to write data in plain characters; it is encoding, not encryption.",https://kubernetes.io/docs/concepts/configuration/secret/,101,declarative-config-words#base64
+Port,A number that identifies which program on an address should receive traffic.,https://kubernetes.io/docs/concepts/services-networking/service/,22,networking-and-access-words#port
+API,Application programming interface: the agreed way programs talk to each other.,https://kubernetes.io/docs/concepts/overview/kubernetes-api/,16,networking-and-access-words#api
+Proxy,A program that receives traffic and passes it on.,https://kubernetes.io/docs/concepts/cluster-administration/proxies/,16,networking-and-access-words#proxy
+Gateway API,"The newer Kubernetes objects for routing traffic into a cluster, succeeding Ingress.",https://kubernetes.io/docs/concepts/services-networking/gateway/,91,networking-and-access-words#gateway-api
+HTTPRoute,The Gateway API object that holds routing rules for web traffic.,https://gateway-api.sigs.k8s.io/,354,networking-and-access-words#httproute
+Roles,Lists of allowed actions inside a namespace.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,181,networking-and-access-words#roles
+ClusterRole,A list of allowed actions that can apply across the whole cluster.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,377,networking-and-access-words#clusterrole
+Environment variable,A named value a program reads when it starts.,https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/,106,configmaps-and-secrets#environment-variable
+Sidecar,A helper container in the same pod as the main container.,https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/,41,placement-and-rollout-words#sidecar
+Sidecars,Helper containers in the same pods as main containers.,https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/,349,placement-and-rollout-words#sidecars
+Affinity,A rule about where pods should be placed.,https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/,141,placement-and-rollout-words#affinity
+Scheduling,Choosing a node for a new pod.,https://kubernetes.io/docs/concepts/scheduling-eviction/,1,placement-and-rollout-words#scheduling
+Claim,Short for PersistentVolumeClaim: a request for storage.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,117,placement-and-rollout-words#claim
+Claims,PersistentVolumeClaims: requests for storage.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,122,placement-and-rollout-words#claims
+Provisioning,"Preparing a resource, such as a disk, so it can be used.",https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/,121,placement-and-rollout-words#provisioning
+Rollout,Moving a Deployment to a new version step by step.,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,171,placement-and-rollout-words#rollout
+Ports,Numbers that identify which program on an address should receive traffic.,https://kubernetes.io/docs/concepts/services-networking/service/,76,networking-and-access-words#ports
+Environment variables,Named values a program reads when it starts.,https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/,106,configmaps-and-secrets#environment-variables
+RoleBinding,The object that gives a user or service account the permissions of a Role.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,378,access-and-resource-limits#rolebindings
+NoExecute,A taint effect that also removes running pods that do not tolerate it.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#noexecute
+Retain,A reclaim policy that keeps the volume and its data after the claim is deleted.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,361,storage-volumes-and-claims#retain

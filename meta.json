@@ -4,7 +4,7 @@
   "description": "How a Kubernetes cluster actually works: pods, controllers, networking, storage, and the day-to-day commands that keep it running.",
   "image": "cover.png",
   "file": "kubernetes-fundamentals.zip",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "tags": [
     "kubernetes",
     "devops",
@@ -46,6 +46,11 @@
       "version": "1.1.4",
       "date": "2026-11-14",
       "notes": "Haiku review fixes: corrected factual errors and cards that did not match what their lesson teaches."
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "notes": "Updated cards, glossary, pictures, and added Learn more articles."
     }
   ],
   "toc": [

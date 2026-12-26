@@ -18,7 +18,7 @@ Typical sidecars are:
 - A proxy that handles encryption or traffic rules for the application's network calls.
 - A configuration reloader that watches for changes and signals the application.
 
-The benefit is separation. The application stays simple, and the helper can be developed, updated and reused by many applications. Because both are in one pod, they start and stop together.
+The benefit is separation. The application stays simple, and the helper can be developed, updated and reused by many applications. In Kubernetes (GA since v1.33), you define a native sidecar under `initContainers` with `restartPolicy: Always`. That tells Kubernetes to start the sidecar before the main container and shut it down after the main containers have finished for good, so one-off tasks do not hang waiting for a helper to exit.
 
 ## CPU {#cpu}
 Every pod uses part of its node's CPU and memory, and a node has only so much. The CPU, the central processing unit, is the processor that carries out a program's instructions. Kubernetes measures it in cores and in thousandths of a core, called millicores, so `500m` means half a core. You can declare how much a pod needs and may use, and the scheduler uses those numbers to decide where the pod fits.
@@ -32,17 +32,19 @@ kind: Pod
 metadata:
   name: shop-web
 spec:
+  initContainers:
+    - name: log-shipper
+      image: shop/log-shipper:2.0
+      restartPolicy: Always
+      volumeMounts:
+        - name: logs
+          mountPath: /logs
   containers:
     - name: app
       image: shop/web:1.4
       volumeMounts:
         - name: logs
           mountPath: /var/log/app
-    - name: log-shipper
-      image: shop/log-shipper:2.0
-      volumeMounts:
-        - name: logs
-          mountPath: /logs
   volumes:
     - name: logs
       emptyDir: {}
@@ -50,10 +52,11 @@ spec:
 
 Let's read it:
 
-1. The pod has two containers, `app` and `log-shipper`.
-2. Both mount the same temporary storage, named `logs`. The application writes its log files there, and the shipper reads them.
-3. Both share the pod's network address and always land on the same node.
-4. If the node fails, a bare pod like this is not rescheduled by itself. A controller, covered in a later article, creates the replacement pod with both containers.
+1. The pod defines `log-shipper` as a native sidecar in `initContainers` with `restartPolicy: Always`, alongside the main `app` container.
+2. `log-shipper` starts before `app` and keeps running alongside it; the sidecar does not stop a pod from finishing: in a one-off task, Kubernetes stops it after the main container is done.
+3. Both mount the same temporary storage, named `logs`. The application writes its log files there, and the shipper reads them.
+4. Both share the pod's network address and always land on the same node.
+5. If the node fails, a bare pod like this is not rescheduled by itself. A controller, covered in a later article, creates the replacement pod with both containers.
 
 Now count the resources. Suppose the app needs 500 millicores and the sidecar 100. Together the pod uses 600 millicores, which is 0.6 of a core. A node with 4 cores, which is 4,000 millicores, can hold at most 6 such pods: 4,000 divided by 600 is 6.67, rounded down to 6. That is before counting the node's own overhead.
 
@@ -69,5 +72,5 @@ Another slip is treating a pod as permanent, with an address that never changes.
 ## Key points {#key-points}
 - A pod is the smallest unit Kubernetes schedules, holding one or more containers that share a network and storage.
 - Pods are temporary, and you normally create them through higher-level objects.
-- A sidecar container is a helper in the same pod, such as a log shipper or a proxy.
+- A sidecar container is a helper in the same pod, such as a log shipper or a proxy, defined natively under `initContainers` with `restartPolicy: Always`.
 - Pods use CPU, measured in cores and millicores, which affects where they can be placed.

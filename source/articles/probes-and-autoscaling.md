@@ -52,7 +52,7 @@ Here is how they act:
 Now an autoscaler for the same Deployment:
 
 ```bash
-kubectl autoscale deployment shop-web --cpu-percent=70 --min=3 --max=10
+kubectl autoscale deployment shop-web --cpu=70% --min=3 --max=10
 ```
 
 Let's count what it does. Three pods are working at 90% CPU, and the target is 70%. The HPA computes the desired number of pods as 3 × 90 / 70 = 3.86, which it rounds up to 4. When the fourth pod joins, the average falls to about 67%, close to the target. If the load triples, the demand would need about 3 × 270 / 70 = 11.6 pods, but the maximum caps it at 10.

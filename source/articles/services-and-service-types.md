@@ -3,7 +3,7 @@
 **Covers:** Service, IP, IPs, ClusterIP, NodePort, LoadBalancer
 
 ## The problem with addresses that keep changing {#overview}
-A pod gets a network address when it starts and loses it when it is replaced. Replacements, restarts and scaling happen all the time, so the pods that serve an application, and their addresses, are never the same for long. How can a program reach "the web application" if it cannot keep a list of addresses? Kubernetes solves this with an object that sits in front of the pods and gives them one fixed address. Let's start with the addresses themselves.
+A pod gets a network address when it starts and loses it when it is replaced. Replacements, restarts and scaling happen all the time, so the pods that serve an application, and their addresses, are never the same for long. How can a program reach "the web application" if it cannot keep a list of addresses? Kubernetes solves this with an object that sits in front of the pods and gives them one fixed address.
 
 ## IP {#ip}
 An IP address (Internet Protocol address) is the number that identifies a device or a pod on a network, such as `10.244.1.17`. Every pod in a cluster receives its own address from the cluster's internal range, and any pod can reach any other by it. The address belongs to that pod only while the pod lives. A new pod gets a new one.
@@ -63,12 +63,12 @@ The same Service with a different type changes only who can reach it:
 
 Now count the balancers. With 12 public applications, 12 LoadBalancer Services mean 12 cloud load balancers. At, say, 20 dollars a month each, that is 240 dollars. A single shared entry point costs 20. That is why many teams use one load balancer with routing rules behind it.
 
-You can test the Service from inside the cluster: `kubectl run tmp --rm -it --image=busybox -- wget -qO- shop-web`. The name works because of the cluster's own name service, described in a later article.
+You can test the Service from inside the cluster: `kubectl run tmp --rm -it --image=busybox --restart=Never -- wget -qO- shop-web`. The name works because of the cluster's own name service, described in a later article.
 
 ## A common mistake {#mistake}
 A common slip is writing a pod's IP in a configuration file. It stops working at the next restart, so always connect to a Service.
 
-Another slip is a query that does not match the pods' pairs. The Service then has no targets, and every request fails. Check with `kubectl get endpoints shop-web`.
+Another slip is a query that does not match the pods' pairs. The Service then has no targets, and every request fails. Check with `kubectl get endpointslices -l kubernetes.io/service-name=shop-web` (`v1 Endpoints` is deprecated in v1.33+).
 
 ## Key points {#key-points}
 - Pod IPs change. A Service has one stable IP and spreads requests across the matching pods.

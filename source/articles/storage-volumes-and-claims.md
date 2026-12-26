@@ -1,6 +1,6 @@
 # Storage: volumes, persistent volumes and claims
 
-**Covers:** Volume, PersistentVolume, PersistentVolumeClaim, PV, PVC, StorageClass
+**Covers:** Volume, PersistentVolume, PersistentVolumeClaim, PV, PVC, StorageClass, Retain
 
 ## What happens to data when a pod dies {#overview}
 Anything a container writes to its own file system disappears when the container is replaced. For a web server, that is fine. For a database, it is a disaster. Kubernetes answers by separating two questions: "where is the storage?" and "what does the application need?". A developer can then ask for storage without knowing how it is provided. We will build this up from the simplest piece.
@@ -28,6 +28,9 @@ PVC is the short form of PersistentVolumeClaim. `kubectl get pvc` lists the clai
 Preparing disks by hand for every claim would be slow. A StorageClass lets Kubernetes create storage automatically at the moment a claim needs it. It names a provisioner, such as a cloud disk service, and parameters such as the disk type. A claim that names a class triggers the creation of a fresh volume that matches.
 
 This is called dynamic provisioning, and most cloud clusters work this way. Classes can describe tiers, such as `fast` for solid-state disks and `cheap` for slower ones. A further option, the reclaim policy, decides whether the disk is deleted or kept when the claim is removed. For important data, keep it.
+
+## Retain {#retain}
+Retain is a reclaim policy. When the claim is deleted, the volume and its data stay, and an administrator decides what happens next.
 
 ## A worked example {#example}
 Let's give a database pod a claim of 20 gigabytes:

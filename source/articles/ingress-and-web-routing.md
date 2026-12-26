@@ -20,10 +20,10 @@ Networks are described in layers, and L7 is layer 7, the application layer, wher
 ## Ingress {#ingress}
 Now we can say what an Ingress is. It is an object that holds HTTP routing rules for traffic entering the cluster from outside, based on things such as the host name or the URL path. For example: requests for `shop.example.com/api` go to the API Service, and requests for `shop.example.com/` go to the web Service. It can also name the certificate to use for HTTPS.
 
-Keep one point in mind. An Ingress object is only a set of rules, and it does not move any traffic by itself.
+Keep two points in mind. An Ingress object is only a set of rules, and it does not move any traffic by itself. Also, the `Ingress` API is now feature-frozen and superseded by **Gateway API** (`GatewayClass`, `Gateway` and `HTTPRoute`) for new setups, though many existing clusters still run Ingress.
 
 ## Ingress controller {#ingress-controller}
-Something has to carry out the rules, and that is the Ingress controller. It reads the Ingress objects and sends real traffic where the rules say. It is a program, usually a reverse proxy (a server that receives requests and forwards them to other servers) such as NGINX, Traefik or HAProxy, working in the cluster behind a single public address. Kubernetes does not include one by default, so you install one. Without it, Ingress objects have no effect.
+Something has to carry out the rules, and that is the Ingress controller. It reads the Ingress objects and sends real traffic where the rules say. It is a program, usually a reverse proxy (a server that receives requests and forwards them to other servers) such as Traefik, HAProxy or Cilium, working in the cluster behind a single public address. Avoid the community `ingress-nginx` controller for new setups: it was retired in March 2026 and no longer receives security updates. Kubernetes does not include a controller by default, so you install one. Without it, Ingress objects have no effect.
 
 When the rules change, the controller reloads its configuration without interrupting traffic.
 
@@ -78,6 +78,7 @@ Another slip is expecting an Ingress to handle traffic that is not HTTP, such as
 
 ## Key points {#key-points}
 - An Ingress holds HTTP routing rules by host and path. An Ingress controller carries them out.
+- `Ingress` is feature-frozen and superseded by Gateway API for new setups, and community `ingress-nginx` retired in March 2026 (for existing Ingress objects, use a controller such as Traefik, HAProxy or Cilium).
 - Ingress works at layer 7, so it can look at the host and path of a request.
 - HTTPS is usually ended at the Ingress controller, with the certificate kept in the cluster's store for sensitive values.
 - One shared entry point is cheaper and tidier than a public address for every application.

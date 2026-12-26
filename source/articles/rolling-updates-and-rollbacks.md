@@ -41,7 +41,7 @@ kubectl rollout undo deployment/shop-web
 
 The history lists the revisions, such as 1 for 1.4 and 2 for 1.5. The undo brings back revision 1 as a new rolling update, at the same safe pace. You can also choose a revision: `kubectl rollout undo deployment/shop-web --to-revision=1`.
 
-Let's count the exposure. If the bug breaks every request and the rollout stalls halfway because the readiness check fails, the bad pods never become ready and receive no traffic. Compare the all-at-once way: all 4 of 4 pods are replaced, and every user is affected until you fix it.
+Let's count the exposure of a different bug, one the readiness check does catch. The first new pod never becomes ready, so the rollout stalls after it and it receives no traffic. Compare the all-at-once way: all 4 of 4 pods are replaced, and every user is affected until you fix it.
 
 If a rollout stalls, `kubectl rollout status` waits and eventually reports a failure, while the old pods keep serving. That is the moment to undo it.
 

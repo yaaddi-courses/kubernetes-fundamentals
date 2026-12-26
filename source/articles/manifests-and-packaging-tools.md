@@ -50,6 +50,8 @@ shop/
 The base Deployment asks for 1 replica. The production overlay is:
 
 ```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
 resources:
   - ../../base
 patches:
@@ -62,7 +64,7 @@ patches:
         value: 5
 ```
 
-You apply it with `kubectl apply -k overlays/prod`. The result is the same base, with 5 replicas. The test overlay might leave it at 1. Only one short file of 10 lines differs (the patch says: replace the value at `/spec/replicas` with 5), instead of two full copies of the base that would drift apart.
+You apply it with `kubectl apply -k overlays/prod`. The result is the same base, with 5 replicas. The test overlay might leave it at 1. Only one short file of 12 lines differs (the patch says: replace the value at `/spec/replicas` with 5), instead of two full copies of the base that would drift apart.
 
 Now the same case with Helm. The chart has `replicas: {{ .Values.replicas }}` in its template, and you keep two small value files:
 

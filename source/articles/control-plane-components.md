@@ -3,7 +3,7 @@
 **Covers:** API server, etcd, Kubelet, kubectl, Scheduler, Container runtime
 
 ## Who does what in a cluster {#overview}
-When you ask Kubernetes to start something, a handful of small programs cooperate, each with one job. It helps to know the cast. When you read a log, meet an error or wonder why nothing is happening, you can then guess which member to look at first. Most of them live in the control plane, and two live on every node. Each talks to only a few others, and they all go through one central door. Let's meet them in the order you will use them.
+When you ask Kubernetes to start something, a handful of small programs cooperate, each with one job. When you read a log, meet an error or wonder why nothing is happening, you can then guess which member to look at first. Most of them live in the control plane, and two live on every node. Each talks to only a few others, and they all go through one central door. Let's meet them in the order you will use them.
 
 ## kubectl {#kubectl}
 You will start with `kubectl`, the command-line tool for talking to a cluster. With it you ask questions, such as listing what is running, and you give orders, such as applying a configuration file. Every command becomes a request to the cluster's API server. Four you will use all the time: `kubectl get` lists objects, `kubectl describe` shows details and recent events, `kubectl apply -f file.yaml` creates or updates, and `kubectl logs` reads a program's output.
@@ -48,7 +48,7 @@ Notice the pattern. The API server is the hub, and components talk to each other
 The failure cases show why the work is split this way. If the scheduler is down for a few minutes, existing workloads keep going, but new ones wait without a node. If one kubelet dies, only its own node is affected. If etcd is lost, the whole cluster loses its memory, so it is replicated and backed up. A typical safe setup is three etcd copies, which survive the loss of one because the remaining two are still a majority, plus a nightly snapshot kept elsewhere.
 
 ## A common mistake {#mistake}
-A common slip is looking for the problem in the wrong place. If a workload is stuck waiting with no node, look at the scheduler's events. If it has a node but no live container, look at the kubelet and the runtime. Keep this map in your head and you will save a lot of time.
+A common slip is looking for the problem in the wrong place. If a workload is stuck waiting with no node, look at the scheduler's events. If it has a node but no live container, look at the kubelet and the runtime. Keep this map in mind.
 
 Another slip is never backing up etcd. It feels like an advanced topic, until the day it is the only thing that matters.
 

@@ -17,3 +17,6 @@ __pycache__/
 # content. Kept on disk (still fully functional locally), just never
 # committed.
 .claude/
+
+# owner's private notes on this course, never published
+OWNER_NOTES.md
