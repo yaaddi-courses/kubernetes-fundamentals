@@ -302,10 +302,10 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 296,44,match_pairs,exercise,291,Link every term to its idea.,Manifest↔Desired state YAML|Helm chart↔Reusable manifest package|Kustomize↔Layered YAML patches|Rolling update↔Replace gradually,,,,Each term is paired with its plain-language meaning.
 297,44,match_pairs,exercise,291,What does each term mean?,Rollback↔Return to previous|ResourceQuota↔Namespace resource cap|PodDisruptionBudget↔Limits simultaneous downtime|Kubernetes Job↔Runs once,,,,Each term is paired with its plain-language meaning.
 298,44,true_false,exercise,291,`docker run` spreads containers across many machines.,,false,,,No. `docker run` starts a container on one machine; orchestration spans many.
-299,1,multiple_choice,exam,,A shop runs 500 containers. It needs:,Kubernetes|Larger images|Local volumes,0,,,"At 500 containers, manual management fails; Kubernetes orchestrates them, whereas larger images or local volumes cannot."
+299,1,multiple_choice,exam,,A shop runs 500 containers. It needs:,Kubernetes|Larger images|Local disks,0,,,"At 500 containers, manual management fails; Kubernetes orchestrates them, whereas larger images or local disks cannot."
 300,1,true_false,exam,,Two containers on a laptop need Kubernetes.,,false,,,A couple of containers can be run by hand.
 301,2,multiple_choice,exam,,A server dies. What moves its apps?,Compression|Encryption|Orchestration,2,,,Orchestration restarts work elsewhere. Compression and encryption only change data.
-302,3,multiple_choice,exam,,The control plane decides:,Work placement|Disk layout|Cloud billing,0,,,It decides placement. Disk layout and cloud billing are outside its job.
+302,3,multiple_choice,exam,,The control plane decides:,Work placement|Disk layout|Cloud billing,0,,,It decides placement. Disk layout and cloud billing are outside its role.
 303,3,true_false,exam,,A node chooses where new work goes.,,false,,,The control plane chooses.
 385,3,true_false,exercise,12,A cluster has a control plane and nodes.,,true,,,Those are its two halves.
 304,4,multiple_choice,exam,,You add an app. What gets your request?,Worker node|Container image|API server,2,,,"The API server receives it, not a worker node or a container image."
