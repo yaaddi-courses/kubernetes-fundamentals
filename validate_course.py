@@ -1116,7 +1116,8 @@ def validate_cards(units, cards, report, media_files=None):
             prompt = (c.get("prompt") or "").strip()
             if not prompt:
                 continue
-            key = (ctype, prompt)
+            # Every match card asks with the same symbol: its pairs are what make it a different question.
+            key = (ctype, prompt if prompt != "\U0001F517" else (c.get("options") or "").strip())
             prompt_type_counts[key] = prompt_type_counts.get(key, 0) + 1
         for (ctype, prompt), count in prompt_type_counts.items():
             if count > 1:

@@ -4,7 +4,7 @@
   "description": "How a Kubernetes cluster actually works: pods, controllers, networking, storage, and the day-to-day commands that keep it running.",
   "image": "cover.png",
   "file": "kubernetes-fundamentals.zip",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "tags": [
     "kubernetes",
     "devops",
@@ -56,6 +56,11 @@
       "version": "1.2.1",
       "date": "2026-12-27",
       "notes": "Clearer wording and formatting in cards and articles."
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-31",
+      "notes": "10 simulated exams like the real certification exam (for the next app update), with new lessons for everything they ask."
     }
   ],
   "toc": [
@@ -100,6 +105,18 @@
     "Resource Quotas and Limit Ranges",
     "Pod Disruption Budgets",
     "Common Kubernetes Anti-Patterns",
+    "Controllers and kube-proxy",
+    "Objects and kubeconfig",
+    "Node Care and Placement",
+    "Inside a Container",
+    "Pod Networking and Policies",
+    "Securing Workloads",
+    "Storage Interfaces",
+    "Debugging Tools",
+    "Delivering Applications",
+    "Seeing What Happens",
+    "Cloud Native Principles",
+    "Community and Governance",
     "Recap: Key Terms"
   ],
   "yaaddiFile": "kubernetes-fundamentals.yaaddi"

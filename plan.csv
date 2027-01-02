@@ -10,6 +10,7 @@ Cluster Architecture,Talking to a Cluster With kubectl,Complete: list all pods.,
 Pods,What a Pod Actually Is,What is a pod?,1,What is a pod?,,teach,37
 Pods,Multi-Container Pods and Sidecars,What is a sidecar container used for?,1,Sidecar container,Sidecar container|Sidecar,teach,42
 Pods,Multi-Container Pods and Sidecars,Which setting makes a native sidecar?,1,native sidecar,,teach,350
+Pods,Multi-Container Pods and Sidecars,What is an init container for?,1,Init container,Init container|Init containers,teach,599
 Pods,A Pod's Lifecycle,What phase comes before Running?,1,What phase comes before Running?,Pending|Succeeded,teach,47
 Workload Controllers,ReplicaSets,What does a ReplicaSet guarantee?,2,ReplicaSet|Namespace,ReplicaSet|Namespace|Controller,teach,52
 Workload Controllers,Deployments,What does a Deployment add over a ReplicaSet?,2,Deployment,Deployment,teach,57
@@ -49,4 +50,48 @@ Production Concerns,Resource Quotas and Limit Ranges,What does a ResourceQuota c
 Production Concerns,Resource Quotas and Limit Ranges,What does a LimitRange set?,4,LimitRange,,teach,382
 Production Concerns,Pod Disruption Budgets,What does a PodDisruptionBudget limit?,4,PodDisruptionBudget,PodDisruptionBudget,teach,192
 Production Concerns,Common Kubernetes Anti-Patterns,Pick common Kubernetes anti-patterns.,4,Pick common Kubernetes anti-patterns.,Replica,teach,197
+Cluster Internals,Controllers and kube-proxy,What does the controller manager run?,3,Controller manager,Controller manager,teach,401
+Cluster Internals,Controllers and kube-proxy,What does the cloud controller manager handle?,3,Cloud controller manager,Cloud controller manager,teach,405
+Cluster Internals,Controllers and kube-proxy,What does kube-proxy help implement?,3,kube-proxy,kube-proxy,teach,409
+Cluster Internals,Objects and kubeconfig,Which field says the object's type?,3,apiVersion,apiVersion,teach,415
+Cluster Internals,Objects and kubeconfig,What is stored in a kubeconfig?,3,kubeconfig,kubeconfig,teach,419
+Cluster Internals,Node Care and Placement,What does draining a node do?,3,Cordon|Drain,Cordon|Drain,teach,425
+Cluster Internals,Node Care and Placement,What does a nodeSelector match?,3,nodeSelector,nodeSelector,teach,429
+Cluster Internals,Node Care and Placement,What happens after the scheduler filters nodes?,3,Filtering|Scoring,Filtering|Scoring,teach,433
+Containers and Standards,Inside a Container,What does a virtual machine include?,3,Virtual machine,Virtual machine,teach,438
+Containers and Standards,Inside a Container,What do cgroups control?,3,cgroups|Linux namespaces,cgroups|Linux namespaces,teach,442
+Containers and Standards,Inside a Container,What does CRI connect?,3,OCI|CRI,OCI|CRI|containerd|CRI-O,teach,446
+Containers and Standards,Inside a Container,What can an image tag do later?,3,Registry|Image tag|Digest,Registry|Image tag|Digest,teach,450
+Cluster Networking,Pod Networking and Policies,What sets up pod networking?,3,CNI,CNI,teach,456
+Cluster Networking,Pod Networking and Policies,"Default pod traffic, without policies, is:",3,NetworkPolicy,NetworkPolicy,teach,460
+Cluster Networking,Pod Networking and Policies,What does headless Service DNS return?,3,Headless Service,Headless Service,teach,464
+Cluster Networking,Pod Networking and Policies,What can a mesh encrypt automatically?,3,Service mesh|mTLS,Service mesh|mTLS,teach,468
+Security and Storage,Securing Workloads,Which step checks permissions?,3,Authentication|Authorization|Admission control,Authentication|Authorization|Admission control,teach,474
+Security and Storage,Securing Workloads,Who typically uses a ServiceAccount?,3,ServiceAccount|Least privilege,ServiceAccount|Least privilege,teach,478
+Security and Storage,Securing Workloads,Which setting blocks running as root?,3,securityContext,securityContext,teach,482
+Security and Storage,Securing Workloads,Which level is the strictest?,3,Pod Security Standards|Pod Security Admission,Pod Security Standards|Pod Security Admission,teach,486
+Security and Storage,Securing Workloads,What does image scanning report?,3,Image scanning,Image scanning,teach,490
+Security and Storage,Storage Interfaces,What does a CSI driver provide?,3,CSI,CSI,teach,496
+Security and Storage,Storage Interfaces,Which mode allows many writing nodes?,3,Access mode,Access mode,teach,500
+Security and Storage,Storage Interfaces,When is emptyDir data deleted?,3,emptyDir,emptyDir,teach,504
+Delivery and Debugging,Debugging Tools,Which command opens a shell inside?,3,kubectl exec,kubectl exec,teach,509
+Delivery and Debugging,Debugging Tools,The image has no shell. Use:,3,Ephemeral container,Ephemeral container,teach,513
+Delivery and Debugging,Debugging Tools,Which command tests a pod locally?,3,Port forwarding|Events|Endpoints,Port forwarding|Events|Endpoints,teach,517
+Delivery and Debugging,Delivering Applications,What does continuous deployment do automatically?,3,Continuous integration|Continuous delivery|Continuous deployment|Pipeline,Continuous integration|Continuous delivery|Continuous deployment|Pipeline,teach,522
+Delivery and Debugging,Delivering Applications,"In GitOps, what is the source of truth?",3,GitOps|Argo CD|Flux|Drift,GitOps|Argo CD|Flux|Drift,teach,526
+Delivery and Debugging,Delivering Applications,Which strategy switches between two environments?,3,Canary|Blue-green|Recreate,Canary|Blue-green|Recreate,teach,530
+Observability,Seeing What Happens,Which signal follows one request's path?,3,Observability|Traces|Logs,Observability|Traces|Logs|Trace,teach,536
+Observability,Seeing What Happens,How does Prometheus usually get metrics?,3,Prometheus|Grafana|PromQL|Alertmanager,Prometheus|Grafana|PromQL|Alertmanager,teach,540
+Observability,Seeing What Happens,What does Jaeger help you view?,3,OpenTelemetry|Jaeger|Telemetry,OpenTelemetry|Jaeger|Telemetry,teach,544
+Observability,Seeing What Happens,What does Metrics Server feed?,3,Fluent Bit|Metrics Server,Fluent Bit|Metrics Server,teach,548
+Observability,Seeing What Happens,Which one is the measured value?,3,SLI|SLO|SLA,SLI|SLO|SLA,teach,552
+Cloud Native,Cloud Native Principles,What is a microservice?,3,Cloud native|Microservices|Monolith|Loosely coupled,Cloud native|Microservices|Monolith|Loosely coupled,teach,559
+Cloud Native,Cloud Native Principles,A server needs an update. Immutable practice:,3,Immutable infrastructure,Immutable infrastructure,teach,563
+Cloud Native,Cloud Native Principles,Which project brings serverless to Kubernetes?,3,Serverless|Knative,Serverless|Knative,teach,567
+Cloud Native,Cloud Native Principles,Pods are Pending for capacity. Which adds nodes?,3,VPA|Cluster Autoscaler|KEDA,VPA|Cluster Autoscaler|KEDA,teach,571
+Cloud Native,Cloud Native Principles,Oversized requests mainly waste:,3,FinOps|Rightsizing,FinOps|Rightsizing,teach,575
+Cloud Native,Community and Governance,CNCF is part of which organization?,3,CNCF|TOC,CNCF|TOC,teach,581
+Cloud Native,Community and Governance,Which CNCF level is the most mature?,3,Sandbox|Incubating|Graduated,Sandbox|Incubating|Graduated,teach,585
+Cloud Native,Community and Governance,What proposes a big Kubernetes change?,3,SIG|KEP,SIG|KEP,teach,589
+Cloud Native,Community and Governance,Who builds an internal developer platform?,3,SRE|Platform engineering|DevOps,SRE|Platform engineering|DevOps,teach,593
 Review,Recap: Key Terms,Recap pack 43,4,Docker|Orchestration|Container runtime|Sidecar container|StatefulSet|DaemonSet|CronJob|LoadBalancer|ClusterIP|NodePort|Cluster DNS|Ingress controller|PersistentVolume|StorageClass|Node affinity|Taint|Toleration|Startup probe|Liveness probe|Readiness probe|Manifest|Helm chart|Kustomize|Rolling update|Rollback|ResourceQuota|PodDisruptionBudget|Kubernetes Job,,review,291

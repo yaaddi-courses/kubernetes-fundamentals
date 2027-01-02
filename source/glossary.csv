@@ -23,7 +23,7 @@ Service,"An object that gives a changing set of pods one stable network address,
 ClusterIP,"The default Service type -- gives pods a stable address that's reachable only from inside the cluster, not from the internet.",https://kubernetes.io/docs/concepts/services-networking/service/,82,services-and-service-types#clusterip
 NodePort,"A Service type that opens the same port on every node in the cluster, making the service reachable from outside using any node's address.",https://kubernetes.io/docs/concepts/services-networking/service/,82,services-and-service-types#nodeport
 LoadBalancer,"A Service type that asks the cloud provider for a real external, internet-facing address -- the option for exposing something to the public internet.",https://kubernetes.io/docs/concepts/services-networking/service/,81,services-and-service-types#loadbalancer
-Cluster DNS,"Kubernetes' built-in DNS system that lets one pod reach another by a stable name -- typically a Service's name -- instead of by IP address, since a pod's IP can change whenever it restarts or moves to a different node.",https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/,87,cluster-dns#cluster-dns
+Cluster DNS,"Kubernetes' built-in DNS system that lets one pod reach another by a stable name -- typically a Service's name -- instead of by IP address, since a replacement pod gets a new IP.",https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/,87,cluster-dns#cluster-dns
 Ingress,"An object that defines HTTP routing rules for external traffic coming into a cluster, based on things like hostname or URL path (feature-frozen and superseded by Gateway API for new setups).",https://kubernetes.io/docs/concepts/services-networking/ingress/,18,ingress-and-web-routing#ingress
 Ingress controller,"The component that reads Ingress objects and sends traffic where they say (such as Traefik, HAProxy or Cilium; community ingress-nginx retired in March 2026).",https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/,92,ingress-and-web-routing#ingress-controller
 ConfigMap,"An object that holds an app's configuration separately from its container image, so you can change a setting without rebuilding or redeploying anything.",https://kubernetes.io/docs/concepts/configuration/configmap/,96,configmaps-and-secrets#configmap
@@ -45,7 +45,7 @@ Manifest,A YAML file that describes the state you want a cluster to be in -- not
 Helm,"A packaging tool that bundles a set of Kubernetes manifests into a single reusable, configurable chart, so you can install a whole app with one command instead of applying many YAML files by hand.",https://helm.sh/,161,manifests-and-packaging-tools#helm
 Helm chart,"A reusable, configurable package of Kubernetes manifests created with Helm, used to install or upgrade a whole application in one step.",https://helm.sh/docs/topics/charts/,162,manifests-and-packaging-tools#helm-chart
 Kustomize,"A tool that customizes plain Kubernetes YAML by layering small patches on top of a base version -- unlike Helm, it needs no templating language.",https://kustomize.io/,166,manifests-and-packaging-tools#kustomize
-Rolling update,"A way of deploying a new version that replaces old pods with new ones a few at a time, instead of all at once, so the app stays available with zero downtime throughout.",https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/,56,rolling-updates-and-rollbacks#rolling-update
+Rolling update,"A way of deploying a new version that replaces old pods with new ones a few at a time, instead of all at once, so the app can stay available throughout.",https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/,56,rolling-updates-and-rollbacks#rolling-update
 Rollback,"Undoing a rolling update and returning to the previous working version, used when a new deployment turns out to be broken.",https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,57,rolling-updates-and-rollbacks#rollback
 RBAC,"Role-Based Access Control -- the system that grants specific cluster permissions to users or service accounts through defined roles, instead of giving everyone full access.",https://kubernetes.io/docs/reference/access-authn-authz/rbac/,181,access-and-resource-limits#rbac
 ResourceQuota,"A cap on the total resources (like CPU and memory) a whole namespace is allowed to use, so one team can't starve out everyone else sharing the cluster.",https://kubernetes.io/docs/concepts/policy/resource-quotas/,186,access-and-resource-limits#resourcequota
@@ -151,3 +151,96 @@ Environment variables,Named values a program reads when it starts.,https://kuber
 RoleBinding,The object that gives a user or service account the permissions of a Role.,https://kubernetes.io/docs/reference/access-authn-authz/rbac/,378,access-and-resource-limits#rolebindings
 NoExecute,A taint effect that also removes running pods that do not tolerate it.,https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/,142,affinity-taints-tolerations#noexecute
 Retain,A reclaim policy that keeps the volume and its data after the claim is deleted.,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,361,storage-volumes-and-claims#retain
+Controller manager,"The control plane program that runs Kubernetes' built-in controllers, such as the node and Job controllers.",,401,cluster-internals#controller-manager
+Cloud controller manager,"The control plane part that connects a cluster to a cloud provider's machines, routes and load balancers.",,405,cluster-internals#cloud-controller-manager
+kube-proxy,A program on each node that sets up the network rules sending Service traffic to pods.,,409,cluster-internals#kube-proxy
+apiVersion,"The manifest field naming which version of the Kubernetes API an object uses, such as apps/v1.",,415,cluster-internals#apiversion
+kubeconfig,"A file telling kubectl which clusters exist, which user credentials to use and which context is active.",,419,cluster-internals#kubeconfig
+Cordon,"To mark a node so no new pods are scheduled on it, while existing pods keep running.",,425,node-care-and-debugging#cordon
+Drain,"To cordon a node and safely evict its pods, usually before maintenance.",,425,node-care-and-debugging#drain
+nodeSelector,A pod setting that allows scheduling only onto nodes carrying the listed labels.,,429,node-care-and-debugging#nodeselector
+Filtering,The scheduler step that removes nodes unable to run a pod.,,433,node-care-and-debugging#filtering
+Scoring,The scheduler step that ranks the nodes which passed filtering.,,433,node-care-and-debugging#scoring
+Virtual machine,"A software computer with its own guest operating system, running on a physical host.",,438,containers-under-the-hood#virtual-machine
+cgroups,A Linux kernel feature that limits and counts the CPU and memory a group of processes uses.,,442,containers-under-the-hood#cgroups
+Linux namespaces,A Linux kernel feature giving processes their own view of things such as networking and process lists.,,442,containers-under-the-hood#linux-namespaces
+OCI,"Open Container Initiative: open standards for container image formats, runtimes and distribution.",,446,containers-under-the-hood#oci
+CRI,Container Runtime Interface: the API the kubelet uses to talk to a container runtime.,,446,containers-under-the-hood#cri
+Registry,A server that stores container images so machines can push and pull them.,,450,containers-under-the-hood#registry
+Image tag,"A readable label on an image, such as 1.2, which can later be moved to another image.",,450,containers-under-the-hood#image-tag
+Digest,"A fingerprint computed from an image's content, so it always points to exactly that image.",,450,containers-under-the-hood#digest
+CNI,Container Network Interface: the standard that network plugins follow to connect pods.,,456,cluster-networking#cni
+NetworkPolicy,An object that limits which network traffic may reach or leave selected pods.,,460,cluster-networking#networkpolicy
+Headless Service,"A Service with no cluster IP, whose DNS name returns the pods' own addresses.",,464,cluster-networking#headless-service
+Service mesh,"An extra layer that secures, routes and observes traffic between services without changing their code.",,468,cluster-networking#service-mesh
+mTLS,Mutual TLS: both sides of a connection prove their identity with certificates and encrypt traffic.,,468,cluster-networking#mtls
+Authentication,Checking who is making a request.,,474,securing-workloads#authentication
+Authorization,Checking whether an identified requester may perform an action.,,474,securing-workloads#authorization
+Admission control,Checks that run after authorization and can change or reject an object before it is saved.,,474,securing-workloads#admission-control
+ServiceAccount,"An identity for processes in pods, used when they call the Kubernetes API.",,478,securing-workloads#serviceaccount
+Least privilege,Giving each person or program only the permissions it needs.,,478,securing-workloads#least-privilege
+securityContext,"Pod or container settings for security, such as which user it runs as.",,482,securing-workloads#securitycontext
+Pod Security Standards,"Three defined levels of pod security: Privileged, Baseline and Restricted.",,486,securing-workloads#pod-security-standards
+Pod Security Admission,The built-in check that applies a Pod Security Standards level to a namespace.,,486,securing-workloads#pod-security-admission
+Image scanning,Checking an image's contents against lists of known vulnerabilities.,,490,securing-workloads#image-scanning
+CSI,Container Storage Interface: the standard that storage drivers follow to work with Kubernetes.,,496,storage-interfaces#csi
+Access mode,"A volume setting saying how it may be mounted, such as ReadWriteOnce by one node.",,500,storage-interfaces#access-mode
+emptyDir,A temporary volume created with a pod and deleted when the pod leaves its node.,,504,storage-interfaces#emptydir
+kubectl exec,"A command that runs another command inside a running container, for example to open a shell.",,509,node-care-and-debugging#kubectl-exec
+Ephemeral container,A temporary container added to a running pod to help with troubleshooting.,,513,node-care-and-debugging#ephemeral-container
+Port forwarding,A temporary tunnel from a port on your computer to a port on a pod.,,517,node-care-and-debugging#port-forwarding
+Events,"Short records Kubernetes keeps about what happened to objects, such as a failed scheduling.",,517,node-care-and-debugging#events
+Endpoints,The list of pod addresses that a Service currently sends traffic to.,,517,node-care-and-debugging#endpoints
+Continuous integration,"Merging small changes often, with each one built and tested automatically.",,522,delivering-applications#continuous-integration
+Continuous delivery,"Keeping every tested change ready to release, with release as a chosen step.",,522,delivering-applications#continuous-delivery
+Continuous deployment,Releasing every change that passes the automated checks straight to production.,,522,delivering-applications#continuous-deployment
+Pipeline,"An automated series of steps that builds, tests and ships software.",,522,delivering-applications#pipeline
+GitOps,Managing a system by keeping its desired state in Git and letting software apply it.,,526,delivering-applications#gitops
+Argo CD,A GitOps tool that keeps a Kubernetes cluster matching what is stored in Git.,,526,delivering-applications#argo-cd
+Flux,A set of GitOps tools that apply configuration from Git to a cluster.,,526,delivering-applications#flux
+Drift,A difference between the intended configuration and what is actually running.,,526,delivering-applications#drift
+Canary,A release that gives the new version to a small share of traffic first.,,530,delivering-applications#canary
+Blue-green,"A release with two environments, switching traffic from the old one to the new one.",,530,delivering-applications#blue-green
+Recreate,A release strategy that stops all old pods before starting new ones.,,530,delivering-applications#recreate
+Observability,How well you can understand a system's inside from the signals it sends out.,,536,observability#observability
+Traces,Records showing the path and timing of one request across services.,,536,observability#traces
+Trace,A record showing the path and timing of one request across services.,,536,observability#traces
+Logs,Timestamped messages a program writes about what it is doing.,,536,observability#logs
+Prometheus,"An open source system that collects, stores and queries metrics.",,540,observability#prometheus
+Grafana,A tool that draws dashboards from metrics and other data.,,540,observability#grafana
+PromQL,The query language of Prometheus.,,540,observability#promql
+Alertmanager,The Prometheus companion that groups alerts and sends notifications.,,540,observability#alertmanager
+OpenTelemetry,"A vendor-neutral standard and toolkit for producing and collecting traces, metrics and logs.",,544,observability#opentelemetry
+Jaeger,An open source system for storing and viewing distributed traces.,,544,observability#jaeger
+Telemetry,"The data a system sends out about itself, such as metrics, logs and traces.",,544,observability#telemetry
+Fluent Bit,A lightweight open source program that collects logs and forwards them elsewhere.,,548,observability#fluent-bit
+Metrics Server,A cluster add-on supplying current CPU and memory use to kubectl top and autoscaling.,,548,observability#metrics-server
+SLI,"Service level indicator: a measured number about service quality, such as success rate.",,552,observability#sli
+SLO,Service level objective: the target value for a service level indicator.,,552,observability#slo
+SLA,"Service level agreement: a promise to users, usually with consequences if it is missed.",,552,observability#sla
+Cloud native,An approach to building and running applications that scale and recover well in cloud environments.,,559,cloud-native-principles#cloud-native
+Microservices,An application split into small services that can be released independently.,,559,cloud-native-principles#microservices
+Monolith,An application built and released as one single unit.,,559,cloud-native-principles#monolith
+Loosely coupled,Built so that one part can change without forcing the others to change.,,559,cloud-native-principles#loosely-coupled
+Immutable infrastructure,The practice of replacing servers or containers with new ones instead of editing them.,,563,cloud-native-principles#immutable-infrastructure
+Serverless,A model where the platform runs and scales servers so developers do not manage them.,,567,cloud-native-principles#serverless
+Knative,A project that adds serverless features to Kubernetes.,,567,cloud-native-principles#knative
+VPA,Vertical Pod Autoscaler: adjusts the CPU and memory requests of pods.,,571,cloud-native-principles#vpa
+Cluster Autoscaler,A tool that adds or removes nodes to fit the pods that need to run.,,571,cloud-native-principles#cluster-autoscaler
+KEDA,"A project that scales workloads according to events, such as messages waiting in a queue.",,571,cloud-native-principles#keda
+FinOps,A practice where engineering and finance manage cloud costs together.,,575,cloud-native-principles#finops
+Rightsizing,Adjusting resource requests to match what a workload really uses.,,575,cloud-native-principles#rightsizing
+CNCF,Cloud Native Computing Foundation: the neutral home of Kubernetes and many related projects.,,581,cncf-community#cncf
+TOC,Technical Oversight Committee: the group guiding CNCF's technical direction and projects.,,581,cncf-community#toc
+Sandbox,The entry level for early CNCF projects.,,585,cncf-community#sandbox
+Incubating,"The middle CNCF level, for projects with growing real use.",,585,cncf-community#incubating
+Graduated,The most mature CNCF level.,,585,cncf-community#graduated
+SIG,Special Interest Group: a Kubernetes community team owning one area.,,589,cncf-community#sig
+KEP,Kubernetes Enhancement Proposal: a written plan for a significant change.,,589,cncf-community#kep
+SRE,Site Reliability Engineering: using software engineering to keep services reliable.,,593,cncf-community#sre
+Platform engineering,Building internal self-service tools and platforms for developers.,,593,cncf-community#platform-engineering
+DevOps,A way of working where development and operations share responsibility for delivering software.,,593,cncf-community#devops
+Init container,A container that runs a setup step and finishes before the app containers start.,https://kubernetes.io/docs/concepts/workloads/pods/init-containers/,598,pods-and-sidecars#init-container
+Init containers,"Containers that run setup steps, one at a time, before the app containers start.",https://kubernetes.io/docs/concepts/workloads/pods/init-containers/,601,pods-and-sidecars#init-container
+containerd,A widely used container runtime that the kubelet drives through CRI.,https://containerd.io/,448,containers-under-the-hood#containerd
+CRI-O,A container runtime built for Kubernetes that implements CRI.,https://cri-o.io/,448,containers-under-the-hood#cri-o

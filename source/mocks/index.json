@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mock-01",
+    "title": "Simulated Exam 1"
+  },
+  {
+    "id": "mock-02",
+    "title": "Simulated Exam 2"
+  },
+  {
+    "id": "mock-03",
+    "title": "Simulated Exam 3"
+  },
+  {
+    "id": "mock-04",
+    "title": "Simulated Exam 4"
+  },
+  {
+    "id": "mock-05",
+    "title": "Simulated Exam 5"
+  },
+  {
+    "id": "mock-06",
+    "title": "Simulated Exam 6"
+  },
+  {
+    "id": "mock-07",
+    "title": "Simulated Exam 7"
+  },
+  {
+    "id": "mock-08",
+    "title": "Simulated Exam 8"
+  },
+  {
+    "id": "mock-09",
+    "title": "Simulated Exam 9"
+  },
+  {
+    "id": "mock-10",
+    "title": "Simulated Exam 10"
+  }
+]

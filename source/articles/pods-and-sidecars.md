@@ -1,6 +1,6 @@
 # Pods, sidecars and processor use
 
-**Covers:** Pod, Sidecar container, CPU
+**Covers:** Pod, Init container, Init containers, Sidecar container, CPU
 
 ## The unit that Kubernetes actually schedules {#overview}
 If you know containers, you might expect Kubernetes to place them directly. It does not. It places pods, and a pod holds one or more containers. The extra layer feels odd at first, but it solves a real problem: some programs must sit side by side and share things, so they must always land together. Once you understand the pod, much of what follows becomes easier.
@@ -9,6 +9,9 @@ If you know containers, you might expect Kubernetes to place them directly. It d
 A pod is the smallest unit Kubernetes deploys. Its containers always share one node, one network and their storage. Most pods hold a single container, and the pod is only its wrapper. When a pod holds several, they share one network address, so they reach each other through `localhost`, and they can exchange files through common storage.
 
 Notice also that a pod is temporary. It is created, does its work and is eventually replaced by a new pod with a different name and a different address. That is why you rarely create pods directly. You describe what you want in a higher-level object, and Kubernetes creates the pods for you.
+
+## Init container {#init-container}
+Some work must happen before the application starts, such as waiting for a database to answer or preparing a file. An init container does that. It is listed under `initContainers`, runs to completion and then stops. If there are several, they run one at a time, in order, and each must succeed before the next one begins. Only then do the application containers start. The one exception is the native sidecar, described next, which keeps running.
 
 ## Sidecar container {#sidecar-container}
 Suppose your application needs a helper that must live next to it. A sidecar container is exactly that: a helper sharing the pod with the main container, with the same network and storage. The name comes from the sidecar of a motorcycle, which rides along and adds something useful without being part of the bike.

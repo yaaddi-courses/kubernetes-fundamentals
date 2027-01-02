@@ -1,0 +1,794 @@
+{
+  "id": "mock-04",
+  "title": "Simulated Exam 4",
+  "minutes": 90,
+  "spoken": false,
+  "sections": [
+    {
+      "title": "Kubernetes and Cloud Native Associate (KCNA)",
+      "pass": 45,
+      "questions": [
+        {
+          "prompt": "Which tool keeps a cluster synced from a Git repository?",
+          "options": [
+            "Trivy",
+            "Grafana",
+            "Argo CD",
+            "containerd"
+          ],
+          "answer": [
+            "Argo CD"
+          ],
+          "explain": "Argo CD is GitOps."
+        },
+        {
+          "prompt": "A change must be recorded as a file and applied repeatedly. What do you write?",
+          "options": [
+            "A node label list",
+            "A container snapshot",
+            "A shell session log",
+            "A YAML manifest"
+          ],
+          "answer": [
+            "A YAML manifest"
+          ],
+          "explain": "A manifest records the desired state and can be applied again safely."
+        },
+        {
+          "prompt": "Which three are the usual observability signals?",
+          "options": [
+            "Roles, quotas and limits",
+            "Build, test and release",
+            "Pods, nodes and clusters",
+            "Metrics, logs and traces"
+          ],
+          "answer": [
+            "Metrics, logs and traces"
+          ],
+          "explain": "Metrics show trends, logs record events and traces follow requests."
+        },
+        {
+          "prompt": "The scheduler is stopped. What happens to newly created pods?",
+          "options": [
+            "They stay Pending without a node",
+            "They run on the control plane machines",
+            "They start on the first node",
+            "They are rejected by etcd"
+          ],
+          "answer": [
+            "They stay Pending without a node"
+          ],
+          "explain": "Nobody assigns a node."
+        },
+        {
+          "prompt": "Which controller should run stateless web servers?",
+          "options": [
+            "Deployment",
+            "DaemonSet",
+            "CronJob",
+            "StatefulSet"
+          ],
+          "answer": [
+            "Deployment"
+          ],
+          "explain": "Stateless pods are interchangeable."
+        },
+        {
+          "prompt": "Which is true about ephemeral containers?",
+          "options": [
+            "They replace the main container",
+            "They are for troubleshooting only",
+            "They restart automatically forever",
+            "They serve production traffic"
+          ],
+          "answer": [
+            "They are for troubleshooting only"
+          ],
+          "explain": "They help inspect a running pod and are not meant to run the application."
+        },
+        {
+          "prompt": "Where does a PersistentVolume live in scope?",
+          "options": [
+            "In the client's kubeconfig",
+            "Cluster-wide, not in a namespace",
+            "Inside a container image",
+            "Inside the pod that first mounted it"
+          ],
+          "answer": [
+            "Cluster-wide, not in a namespace"
+          ],
+          "explain": "PVs are cluster resources."
+        },
+        {
+          "prompt": "Which is a benefit of GitOps?",
+          "options": [
+            "Secrets become unreadable",
+            "Nodes are no longer required",
+            "Tests are no longer needed before release",
+            "Changes are reviewed and recorded"
+          ],
+          "answer": [
+            "Changes are reviewed and recorded"
+          ],
+          "explain": "Git history and review."
+        },
+        {
+          "prompt": "A native sidecar is declared where?",
+          "options": [
+            "In volumes with hostNetwork enabled",
+            "In containers with a replicas value of two or more",
+            "In a separate Deployment",
+            "In initContainers with restartPolicy Always"
+          ],
+          "answer": [
+            "In initContainers with restartPolicy Always"
+          ],
+          "explain": "That makes it a native sidecar."
+        },
+        {
+          "prompt": "By default, how many old revisions can a Deployment roll back to?",
+          "options": [
+            "10",
+            "Unlimited",
+            "1",
+            "100"
+          ],
+          "answer": [
+            "10"
+          ],
+          "explain": "revisionHistoryLimit is 10."
+        },
+        {
+          "prompt": "Which statement about NodePort is true?",
+          "options": [
+            "It creates a cloud load balancer",
+            "It can be used only inside a single namespace",
+            "Its default port range is 30000 to 32767",
+            "It has no cluster IP"
+          ],
+          "answer": [
+            "Its default port range is 30000 to 32767"
+          ],
+          "explain": "Default node port range."
+        },
+        {
+          "prompt": "A CronJob fires. What does it create?",
+          "options": [
+            "A Job",
+            "A Node",
+            "A Deployment",
+            "A Service"
+          ],
+          "answer": [
+            "A Job"
+          ],
+          "explain": "The Job runs the pod."
+        },
+        {
+          "prompt": "A pod's limit is 1 CPU and request 200m. Which is used for placement?",
+          "options": [
+            "The request of 200m",
+            "The average of both",
+            "The limit of 1 CPU",
+            "Neither value"
+          ],
+          "answer": [
+            "The request of 200m"
+          ],
+          "explain": "Placement uses requests; the limit only caps use at run time."
+        },
+        {
+          "prompt": "Which practice brings engineers and finance together on cloud cost?",
+          "options": [
+            "ChaosOps",
+            "FinOps",
+            "DevSecOps",
+            "GitOps"
+          ],
+          "answer": [
+            "FinOps"
+          ],
+          "explain": "It makes cloud spending a shared responsibility."
+        },
+        {
+          "prompt": "Which object automatically changes replica count from CPU use?",
+          "options": [
+            "ClusterAutoscaler",
+            "PodDisruptionBudget",
+            "VerticalPodAutoscaler",
+            "HorizontalPodAutoscaler"
+          ],
+          "answer": [
+            "HorizontalPodAutoscaler"
+          ],
+          "explain": "HPA changes pod count."
+        },
+        {
+          "prompt": "Which level blocks known dangerous settings but is less strict than Restricted?",
+          "options": [
+            "Standard",
+            "Open",
+            "Privileged",
+            "Baseline"
+          ],
+          "answer": [
+            "Baseline"
+          ],
+          "explain": "It prevents known privilege escalations while staying easy to adopt."
+        },
+        {
+          "prompt": "etcd data is lost with no backup. What is lost?",
+          "options": [
+            "The node operating systems",
+            "The Git history",
+            "The container images",
+            "The cluster's stored objects"
+          ],
+          "answer": [
+            "The cluster's stored objects"
+          ],
+          "explain": "etcd holds cluster state."
+        },
+        {
+          "prompt": "Which language queries Prometheus?",
+          "options": [
+            "PromQL",
+            "SQL Server syntax",
+            "HCL",
+            "YAML"
+          ],
+          "answer": [
+            "PromQL"
+          ],
+          "explain": "It is the query language built into Prometheus."
+        },
+        {
+          "prompt": "Which autoscaler changes a pod's CPU and memory requests?",
+          "options": [
+            "Descheduler",
+            "Cluster Autoscaler",
+            "Vertical Pod Autoscaler",
+            "Horizontal Pod Autoscaler"
+          ],
+          "answer": [
+            "Vertical Pod Autoscaler"
+          ],
+          "explain": "It recommends or sets requests based on observed use."
+        },
+        {
+          "prompt": "In what order are StatefulSet pods with three replicas named?",
+          "options": [
+            "db-a, db-b, db-c",
+            "By node name",
+            "db-0, db-1, db-2",
+            "Random suffixes"
+          ],
+          "answer": [
+            "db-0, db-1, db-2"
+          ],
+          "explain": "A StatefulSet numbers its pods in order and keeps those names."
+        },
+        {
+          "prompt": "Which is a sensible first step for a failing pod?",
+          "options": [
+            "Read events and logs",
+            "Upgrade the cluster",
+            "Delete the whole namespace",
+            "Rebuild every node"
+          ],
+          "answer": [
+            "Read events and logs"
+          ],
+          "explain": "Gather evidence first."
+        },
+        {
+          "prompt": "When should images be scanned?",
+          "options": [
+            "Only on first install",
+            "At build and again later",
+            "Only after a breach",
+            "Never if tags are used"
+          ],
+          "answer": [
+            "At build and again later"
+          ],
+          "explain": "New vulnerabilities are published after an image is built."
+        },
+        {
+          "prompt": "Who implements the pod network in a cluster?",
+          "options": [
+            "A CSI driver",
+            "A CNI plugin",
+            "The etcd database",
+            "The scheduler"
+          ],
+          "answer": [
+            "A CNI plugin"
+          ],
+          "explain": "It follows the Container Network Interface to connect pods."
+        },
+        {
+          "prompt": "Which pod setting removes extra Linux capabilities?",
+          "options": [
+            "nodeSelector",
+            "securityContext",
+            "serviceName",
+            "strategy"
+          ],
+          "answer": [
+            "securityContext"
+          ],
+          "explain": "It applies security settings at pod or container level."
+        },
+        {
+          "prompt": "Draining a node fails because of DaemonSet pods. Which option is needed?",
+          "options": [
+            "--delete-namespace",
+            "--skip-scheduler",
+            "--keep-daemonsets-running-forever",
+            "--ignore-daemonsets"
+          ],
+          "answer": [
+            "--ignore-daemonsets"
+          ],
+          "explain": "DaemonSet pods would be recreated."
+        },
+        {
+          "prompt": "What problem does continuous integration mainly reduce?",
+          "options": [
+            "Lack of DNS names",
+            "Late discovery of broken merges",
+            "High monthly bills for cloud storage",
+            "Node hardware failures"
+          ],
+          "answer": [
+            "Late discovery of broken merges"
+          ],
+          "explain": "Errors surface early."
+        },
+        {
+          "prompt": "Which statement about a container image is true?",
+          "options": [
+            "It packages the app with what it needs",
+            "It is a process already running on some node",
+            "It is a list of firewall rules",
+            "It stores live database records"
+          ],
+          "answer": [
+            "It packages the app with what it needs"
+          ],
+          "explain": "The same package then runs the same way on any node."
+        },
+        {
+          "prompt": "DNS lookup of a Service fails from one pod. Which tool helps test from inside?",
+          "options": [
+            "kubectl rollout undo",
+            "kubectl exec",
+            "kubectl autoscale",
+            "kubectl cordon"
+          ],
+          "answer": [
+            "kubectl exec"
+          ],
+          "explain": "exec runs a lookup."
+        },
+        {
+          "prompt": "What does a service mesh commonly add beside each application?",
+          "options": [
+            "A registry",
+            "A scheduler",
+            "A database",
+            "A proxy"
+          ],
+          "answer": [
+            "A proxy"
+          ],
+          "explain": "The sidecar proxy handles traffic so the application code need not."
+        },
+        {
+          "prompt": "Which object defines provisioner and parameters for dynamic volumes?",
+          "options": [
+            "PersistentVolumeClaim",
+            "VolumeMount",
+            "StorageClass",
+            "ConfigMap"
+          ],
+          "answer": [
+            "StorageClass"
+          ],
+          "explain": "It names the provisioner that creates volumes when claims arrive."
+        },
+        {
+          "prompt": "A pod crashed and was restarted. Where is the old container's output?",
+          "options": [
+            "kubectl top pod",
+            "kubectl describe node",
+            "kubectl logs --previous",
+            "kubectl get events --logs"
+          ],
+          "answer": [
+            "kubectl logs --previous"
+          ],
+          "explain": "It prints output from the container instance that ran before the restart."
+        },
+        {
+          "prompt": "What does the CNCF definition of cloud native mention?",
+          "options": [
+            "Manual server configuration",
+            "Declarative APIs and microservices",
+            "Proprietary protocols only",
+            "Single large deployments on one mainframe"
+          ],
+          "answer": [
+            "Declarative APIs and microservices"
+          ],
+          "explain": "The definition also names containers, service meshes and immutable infrastructure."
+        },
+        {
+          "prompt": "A Service has port 80 and targets app=web. A new web pod becomes ready. What happens?",
+          "options": [
+            "It joins the Service endpoints",
+            "It waits for an Ingress",
+            "It waits until the Service is recreated",
+            "It replaces the Service IP"
+          ],
+          "answer": [
+            "It joins the Service endpoints"
+          ],
+          "explain": "A ready pod with matching labels is added automatically."
+        },
+        {
+          "prompt": "Which component groups alerts and sends notifications?",
+          "options": [
+            "Metrics Server",
+            "CoreDNS",
+            "kube-proxy",
+            "Alertmanager"
+          ],
+          "answer": [
+            "Alertmanager"
+          ],
+          "explain": "It receives firing alerts from Prometheus, groups them and notifies people."
+        },
+        {
+          "prompt": "A node must run containers. Which software does the kubelet call?",
+          "options": [
+            "Grafana",
+            "Helm",
+            "CoreDNS",
+            "containerd"
+          ],
+          "answer": [
+            "containerd"
+          ],
+          "explain": "The kubelet drives it through the Container Runtime Interface."
+        },
+        {
+          "prompt": "A toleration is set on a pod. What does it not do?",
+          "options": [
+            "Apply to that pod only",
+            "Match the taint's key",
+            "Pull the pod to the tainted node",
+            "Allow the pod to be scheduled on the node"
+          ],
+          "answer": [
+            "Pull the pod to the tainted node"
+          ],
+          "explain": "It only lifts the ban."
+        },
+        {
+          "prompt": "Why might a Deployment show pods not updated after a bad image?",
+          "options": [
+            "The Service is headless",
+            "New pods never become ready",
+            "etcd refuses all reads",
+            "The scheduler was upgraded"
+          ],
+          "answer": [
+            "New pods never become ready"
+          ],
+          "explain": "The rollout stalls."
+        },
+        {
+          "prompt": "Kubernetes publishes about how many minor releases a year?",
+          "options": [
+            "One",
+            "Twelve",
+            "Three",
+            "Twenty"
+          ],
+          "answer": [
+            "Three"
+          ],
+          "explain": "A new minor release arrives roughly every four months."
+        },
+        {
+          "prompt": "You want to test whether your user may delete pods. Which command?",
+          "options": [
+            "kubectl describe role delete",
+            "kubectl auth can-i delete pods",
+            "kubectl get pods --delete",
+            "kubectl logs auth delete"
+          ],
+          "answer": [
+            "kubectl auth can-i delete pods"
+          ],
+          "explain": "auth can-i checks permission."
+        },
+        {
+          "prompt": "An image tag shop:1.4 is moved to a new build. What can happen?",
+          "options": [
+            "The registry rejects all pulls",
+            "Nodes may run different content",
+            "Pods are deleted at once",
+            "The digest stays identical"
+          ],
+          "answer": [
+            "Nodes may run different content"
+          ],
+          "explain": "A moved tag can give later pulls a different image."
+        },
+        {
+          "prompt": "You ask for three copies of an app and one crashes. What brings it back?",
+          "options": [
+            "The DNS server noticing a missing name",
+            "The image registry pushing a new container",
+            "A controller comparing actual and desired state",
+            "A person who watches the dashboard and restarts it by hand"
+          ],
+          "answer": [
+            "A controller comparing actual and desired state"
+          ],
+          "explain": "Control loops close the gap."
+        },
+        {
+          "prompt": "Which of these belongs to a worker node?",
+          "options": [
+            "Scheduler",
+            "Kubelet",
+            "etcd",
+            "API server"
+          ],
+          "answer": [
+            "Kubelet"
+          ],
+          "explain": "Each node runs a kubelet."
+        },
+        {
+          "prompt": "Which files and rules does OCI standardize?",
+          "options": [
+            "Image format and runtime behavior",
+            "Kubernetes object fields",
+            "Cluster DNS record names and zones",
+            "Cloud billing reports"
+          ],
+          "answer": [
+            "Image format and runtime behavior"
+          ],
+          "explain": "OCI standards let different tools build and run the same images."
+        },
+        {
+          "prompt": "A new version needs a mandatory schema change, two versions cannot coexist. Which strategy?",
+          "options": [
+            "Canary",
+            "Rolling update",
+            "Recreate",
+            "Blue-green with mixed traffic"
+          ],
+          "answer": [
+            "Recreate"
+          ],
+          "explain": "Recreate avoids mixed versions."
+        },
+        {
+          "prompt": "Why give each app its own ServiceAccount?",
+          "options": [
+            "It removes the need for Secrets",
+            "It disables authentication",
+            "Rights can be granted to it alone",
+            "Pods then start faster"
+          ],
+          "answer": [
+            "Rights can be granted to it alone"
+          ],
+          "explain": "Separation limits damage."
+        },
+        {
+          "prompt": "A pod shows restarts and last state OOMKilled. What is the cause?",
+          "options": [
+            "Memory use exceeded the limit",
+            "CPU use exceeded the request",
+            "The image tag was wrong",
+            "The Service had no endpoints"
+          ],
+          "answer": [
+            "Memory use exceeded the limit"
+          ],
+          "explain": "Out of memory."
+        },
+        {
+          "prompt": "Which command closes a node to new pods only?",
+          "options": [
+            "kubectl delete node",
+            "kubectl taint pod",
+            "kubectl drain",
+            "kubectl cordon"
+          ],
+          "answer": [
+            "kubectl cordon"
+          ],
+          "explain": "It only marks the node unschedulable; running pods stay."
+        },
+        {
+          "prompt": "Which value does the scheduler add up per node?",
+          "options": [
+            "Number of Services",
+            "Current CPU temperature",
+            "Requests of placed pods",
+            "Limits of all containers only"
+          ],
+          "answer": [
+            "Requests of placed pods"
+          ],
+          "explain": "The scheduler adds them up to see how much room is left."
+        },
+        {
+          "prompt": "Which mechanism keeps pods off a node unless they tolerate it?",
+          "options": [
+            "Taint",
+            "Label",
+            "Affinity",
+            "Selector"
+          ],
+          "answer": [
+            "Taint"
+          ],
+          "explain": "It repels every pod that does not tolerate it."
+        },
+        {
+          "prompt": "Which is true of containers in the same pod?",
+          "options": [
+            "They cannot share any volume",
+            "They share a network and can use localhost",
+            "They each get a different pod IP",
+            "They are always placed on separate worker nodes"
+          ],
+          "answer": [
+            "They share a network and can use localhost"
+          ],
+          "explain": "A pod shares network and volumes."
+        },
+        {
+          "prompt": "Which object describes access rules inside one namespace?",
+          "options": [
+            "Role",
+            "ClusterRole",
+            "StorageClass",
+            "Ingress"
+          ],
+          "answer": [
+            "Role"
+          ],
+          "explain": "A Role is namespaced."
+        },
+        {
+          "prompt": "Why share one Ingress for many Services instead of many LoadBalancers?",
+          "options": [
+            "It removes the need to define any Services",
+            "It doubles the pod count",
+            "It encrypts etcd automatically",
+            "It avoids paying for many load balancers"
+          ],
+          "answer": [
+            "It avoids paying for many load balancers"
+          ],
+          "explain": "One entry point is cheaper."
+        },
+        {
+          "prompt": "Which is the Deployment's default update strategy?",
+          "options": [
+            "RollingUpdate",
+            "Canary",
+            "Blue-green",
+            "Recreate, all at once"
+          ],
+          "answer": [
+            "RollingUpdate"
+          ],
+          "explain": "It replaces pods a few at a time unless you choose Recreate."
+        },
+        {
+          "prompt": "A headless Service is declared with which setting?",
+          "options": [
+            "ports: none",
+            "clusterIP: None",
+            "replicas: 0",
+            "type: Internal"
+          ],
+          "answer": [
+            "clusterIP: None"
+          ],
+          "explain": "No virtual address is allocated, so DNS returns pod addresses."
+        },
+        {
+          "prompt": "Two pods on the same node use a ReadWriteOnce volume. Is this possible?",
+          "options": [
+            "No, the mode is per pod",
+            "Only with ReadOnlyMany",
+            "Yes, the mode is per node",
+            "Only with emptyDir"
+          ],
+          "answer": [
+            "Yes, the mode is per node"
+          ],
+          "explain": "ReadWriteOnce counts nodes."
+        },
+        {
+          "prompt": "A developer can create pods but not delete them. Which mechanism decides?",
+          "options": [
+            "Authorization through RBAC",
+            "Image scanning",
+            "Authentication by certificate",
+            "Scheduler scoring"
+          ],
+          "answer": [
+            "Authorization through RBAC"
+          ],
+          "explain": "Creating and deleting are separate verbs that roles grant individually."
+        },
+        {
+          "prompt": "What is the role of a registry credential?",
+          "options": [
+            "Creating persistent volumes",
+            "Encrypting the traffic sent between pods",
+            "Allowing pulls from a private registry",
+            "Granting RBAC over the cluster"
+          ],
+          "answer": [
+            "Allowing pulls from a private registry"
+          ],
+          "explain": "Private registries need login."
+        },
+        {
+          "prompt": "Which is NOT provided by container isolation alone?",
+          "options": [
+            "A separate view of the running processes",
+            "A separate network view",
+            "Limits on memory use",
+            "A separate kernel per container"
+          ],
+          "answer": [
+            "A separate kernel per container"
+          ],
+          "explain": "The kernel is shared."
+        },
+        {
+          "prompt": "A quota on CPU exists and a new pod exceeds the total. What happens?",
+          "options": [
+            "The quota grows automatically",
+            "The pod runs with less CPU",
+            "The pod's creation is rejected",
+            "Other pods are evicted"
+          ],
+          "answer": [
+            "The pod's creation is rejected"
+          ],
+          "explain": "A quota refuses requests that would pass the namespace total."
+        },
+        {
+          "prompt": "Which command gives recent events for one object?",
+          "options": [
+            "kubectl drain",
+            "kubectl edit context",
+            "kubectl apply",
+            "kubectl describe"
+          ],
+          "answer": [
+            "kubectl describe"
+          ],
+          "explain": "It shows the object's details followed by its recent events."
+        }
+      ]
+    }
+  ]
+}

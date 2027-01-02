@@ -1,19 +1,19 @@
 id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,explanation
 1,1,true_false,preview,2,Managing many containers by hand overwhelms one person.,,true,,,"Managing containers manually quickly becomes unmanageable, which is exactly the problem Kubernetes solves. Scheduling means choosing a machine for each container."
-2,1,multiple_choice,main,,What problem does Kubernetes solve?,Many containers|Big images|Slow builds,0,,,"Kubernetes manages many containers for you. Big images and slow builds are image problems, which it does not solve."
+2,1,multiple_choice,main,,What problem does Kubernetes solve?,Many containers|Image bloat|Build delays,0,,,Kubernetes manages many containers for you. Image size and build time are not what it solves.
 3,1,true_false,exercise,2,Kubernetes helps once containers outgrow manual babysitting.,,true,,,"Kubernetes handles complex tasks of running containers automatically (managing long-running programs or single tasks), so you don't have to manage them manually anymore."
 4,1,select_blank,exercise,2,Kubernetes automates scheduling across many ___.,machines|images|folders,0,,,"Kubernetes schedules containers across many machines, not across images or folders."
-5,1,multiple_choice,exercise,2,What does Kubernetes automate besides scheduling?,"Restarts, scaling|Code reviews|Image builds",0,,,It restarts failed containers and scales them. Code reviews and image builds are not what it automates.
+5,1,multiple_choice,exercise,2,What does Kubernetes automate besides scheduling?,"Restarts, scaling|Testing, reviews|Building, uploads",0,,,"It restarts failed containers and scales them. Testing, reviews and image builds are not what it automates."
 6,2,true_false,preview,7,Kubernetes decides where containers run and keeps them running.,,true,,,Dockerfiles build images; a Dockerfile is the recipe for one container image.
 7,2,multiple_choice,main,,What does Kubernetes add on top of Docker?,Orchestration|Image building|Faster builds,0,,,"Orchestration runs containers across machines. Docker handles image building, and Kubernetes does not make builds faster."
 8,2,true_false,exercise,7,Running and orchestrating are different tasks.,,true,,,Docker runs a container where you tell it to; Kubernetes decides that across many machines -- two different tasks.
-9,2,select_blank,exercise,7,Kubernetes ___ containers across many machines.,orchestrates|builds|compiles,0,,,"Kubernetes orchestrates containers: it schedules, scales and heals them across many machines."
+9,2,select_blank,exercise,7,Kubernetes ___ containers across many machines.,orchestrates|containerizes|virtualizes,0,,,"Kubernetes orchestrates containers: it schedules, scales and heals them across many machines."
 10,2,multiple_choice,exercise,7,Running containers and orchestrating them are what?,Separate tasks|Single task|Unrelated,0,,,"Running and orchestrating are separate tasks. They are not a single task, and not unrelated, since one builds on the other."
 11,3,true_false,preview,12,A cluster splits into two halves.,,true,,,Workloads are the applications the nodes run for you.
 12,3,multiple_choice,main,,What does the control plane do?,Makes decisions|Runs containers|Stores images,0,,,"The control plane makes decisions. Nodes run the containers, and a registry stores images."
 13,3,true_false,exercise,12,Nodes are the machines that actually run workloads.,,true,,,This is correct because nodes are the physical or virtual machines assigned to execute the actual containerized applications and tasks.
 14,3,select_blank,exercise,12,The ___ plane is the brain of the cluster.,control|data|storage,0,,,"The control plane manages and orchestrates the entire system, making decisions about resource allocation and state—it's the cluster's operational brain."
-15,3,multiple_choice,exercise,12,"In the control-plane/node split, what are nodes?",Runner machines|The brain|A database,0,,,"Nodes are the machines that run the work. The brain is the control plane, and a database holds state."
+15,3,multiple_choice,exercise,12,"In the control-plane/node split, what are nodes?",Worker machines|Planner machines|Database records,0,,,"Nodes are the machines that run the work. The control plane plans, and etcd holds the records."
 16,4,true_false,preview,17,etcd is the only database used for cluster state.,,true,,,"Requests to the cluster pass through the API server, which works like a guarded proxy."
 17,4,multiple_choice,main,,What does every cluster request go through?,API server|Worker node|The kubelet,0,,,"Every request goes through the API server, not directly to a worker node or the kubelet."
 18,43,select_blank,main,,___ stores every fact about the cluster state.,etcd|kubelet|kubectl|Ingress,0,,,etcd stores all cluster state. Only the API server talks to etcd directly; everything else goes through the API server.
@@ -37,7 +37,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 36,8,true_false,preview,37,A pod can hold one or more containers.,,true,,,True. A pod wraps one or more containers that run together and share resources.
 37,8,multiple_choice,main,,What is a pod?,Deployable unit|One container|A cluster,0,,,"A pod is the deployable unit. It may hold more than one container, and it is not a cluster."
 38,8,true_false,exercise,37,A pod is always exactly one container.,,false,,,A pod can hold one or more containers that share networking and storage.
-39,8,select_blank,exercise,37,Pods share ___ and storage between containers.,networking|images|nodes,0,,,"Pods are designed to encapsulate related containers, meaning they share a single network space and can share storage between those containers."
+39,8,select_blank,exercise,37,Pods share ___ and storage between containers.,networking|one image|one process,0,,,"Pods are designed to encapsulate related containers, meaning they share a single network space and can share storage between those containers."
 40,8,multiple_choice,exercise,37,What is the smallest deployable unit in Kubernetes?,A pod|A node|A cluster,0,,,"A pod is the smallest unit. A node is a machine, and a cluster is a group of machines."
 41,9,true_false,preview,42,A sidecar shares a pod with the main container.,,true,,,True. A sidecar is a helper container that runs in the same pod as the main container.
 42,9,multiple_choice,main,,What is a sidecar container used for?,A helper|Replaces app|Stores images,0,,,A helper for the main container. It neither replaces the app nor stores images.
@@ -72,12 +72,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 286,15,true_false,preview,287,A Kubernetes Job runs a task once to completion.,,true,,,Then it stops.
 287,15,multiple_choice,main,,A Kubernetes Job runs a task how?,Once|Forever|Hourly,0,,,"It runs once to completion, then stops. It is not meant to run forever or hourly."
 288,15,true_false,exercise,287,A Kubernetes Job keeps running forever.,,false,,,"Unlike a long-running app, it is not meant to run forever."
-289,15,multiple_choice,exercise,287,Nightly data import. Which object?,Kubernetes Job|Pod|Node,0,,,"A task that ends fits a Job. A bare Pod is not replaced if its node fails, and a Node is a machine."
+289,15,multiple_choice,exercise,287,Nightly data import. Which object?,Job|DaemonSet|Deployment,0,,,"A task that ends fits a Job. A Deployment restarts it forever, and a DaemonSet runs on every node."
 71,15,true_false,preview,72,A CronJob repeats what a Job runs once.,,true,,,A CronJob creates a new Job at each scheduled time.
 72,15,multiple_choice,main,,What does a Job do?,Runs once|Runs forever|On schedule,0,,,"A Job runs once to completion. It does not run forever; on schedule is a CronJob, and a Service only gives an address."
 73,15,true_false,exercise,72,A CronJob runs on a repeating schedule.,,true,,,Correct. A CronJob's primary function is scheduling tasks to execute automatically at specified intervals.
 74,15,select_blank,exercise,72,A ___ runs a task once to completion.,Job|Deployment|Service,0,,,"A Job suits one-off work. A Deployment keeps apps running, and a Service gives network access."
-75,15,multiple_choice,exercise,72,What kind of task fits a CronJob?,Scheduled backup|Web server|A database,0,,,A scheduled backup fits. A web server or a database must run all the time.
+75,15,multiple_choice,exercise,72,What kind of task fits a CronJob?,Nightly backup|Web hosting|Live chat,0,,,A nightly backup fits. Web hosting and live chat must run all the time.
 76,16,true_false,preview,77,A Service keeps the same address no matter what.,,true,,,The Service keeps its address while the pods behind it change. A Service forwards ports to matching pods.
 77,16,multiple_choice,main,,What does a Service give pods?,Stable address|New node|More storage,0,,,It gives a stable address. It does not add a new node or more storage.
 78,16,true_false,exercise,77,Pod IPs can change over time.,,true,,,A replacement pod gets a new IP address.
@@ -87,7 +87,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 82,17,multiple_choice,main,,Which Service type is internal only?,ClusterIP|NodePort|LoadBalancer,0,,,ClusterIP is internal-only; NodePort opens the same port on every node; LoadBalancer asks the cloud provider for a real external IP address.
 83,17,true_false,exercise,82,LoadBalancer asks the cloud for an external address.,,true,,,The cloud provider creates an external load balancer and gives it an address.
 84,17,select_blank,exercise,82,Outside access without a cloud: use ___.,NodePort|ClusterIP|LoadBalancer,0,,,"NodePort opens a port on each node. ClusterIP stays internal, and LoadBalancer needs a cloud provider."
-85,17,multiple_choice,exercise,82,Which type is most internet-facing?,LoadBalancer|ClusterIP|NodePort,0,,,"LoadBalancer is meant for the internet. ClusterIP is internal, and NodePort is mostly for simple setups."
+85,17,multiple_choice,exercise,82,Which type is most internet-facing?,LoadBalancer|ClusterIP|Headless Service,0,,,LoadBalancer is meant for the internet. ClusterIP and headless Services are for use inside the cluster.
 86,18,true_false,preview,87,Kubernetes runs its own internal DNS system.,,true,,,Cluster DNS gives Services names inside the cluster.
 87,18,multiple_choice,main,,What does cluster DNS let a pod use?,Service name|Raw IP|MAC address,0,,,"Kubernetes runs an internal DNS (usually CoreDNS) so a pod can find another by name, instead of an IP address that could change."
 88,18,true_false,exercise,87,Cluster DNS avoids relying on a changing IP.,,true,,,Names stay the same while IP addresses change.
@@ -102,7 +102,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 97,20,multiple_choice,main,,What does a ConfigMap hold?,Configuration|Container images|Private tokens,0,,,"A ConfigMap holds plain configuration; container images live in registries, and private tokens need separate storage."
 98,20,true_false,exercise,97,A ConfigMap lets you change settings without rebuilding.,,true,,,"You change the ConfigMap, not the image. Env variables need a pod restart."
 99,20,select_blank,exercise,97,A ConfigMap keeps config ___ from the image.,separate|baked in|hidden,0,,,"Config stays separate from the image, not baked into it or hidden."
-100,20,multiple_choice,exercise,97,What does a ConfigMap avoid?,Rebuilding images|Running pods|Writing YAML,0,,,No image rebuild for a setting. You still run pods and write YAML.
+100,20,multiple_choice,exercise,97,What does a ConfigMap avoid?,Rebuilding images|Restarting containers|Writing manifests,0,,,"No image rebuild for a setting. Containers may still restart, and you still write manifests."
 101,21,true_false,preview,102,A Secret keeps sensitive values out of regular config.,,true,,,Secret values are stored as Base64 text.
 102,21,multiple_choice,main,,What does a Secret hold?,Sensitive values|Public config|Container images,0,,,"Sensitive values. Public config goes in a ConfigMap, and container images go in a registry."
 103,21,true_false,exercise,102,A Secret can have its own access rules.,,true,,,"Access rules can restrict Secrets separately, but you must write them. Values are only base64-encoded by default."
@@ -114,15 +114,15 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 109,22,select_blank,exercise,107,Config can arrive as env vars or mounted ___.,files|nodes|clusters,0,,,"Config can come in two main ways: directly through environment variables, or by mounting configuration content into the pod as actual files."
 110,22,multiple_choice,exercise,107,What decides env vars vs mounted files?,App format|Node choice|Pod name,0,,,The app decides how it reads settings. Node choice and pod name do not.
 111,23,true_false,preview,112,A volume's data survives a container restart.,,true,,,"That's correct because volumes persist data outside of the container lifecycle; when the container restarts, it just reattaches to the existing volume data."
-112,23,multiple_choice,main,,What does a volume give a container?,Longer-lived storage|Network access|More CPU,0,,,It gives longer-lived storage. It does not add network access or more CPU.
+112,23,multiple_choice,main,,What does a volume give a container?,Longer-lived storage|Network bandwidth|Processor time,0,,,It gives longer-lived storage. It does not add bandwidth or processor time.
 113,23,true_false,exercise,112,Data in a plain container disk survives a restart.,,false,,,"Without a volume, a container restart wipes its local disk."
 114,23,select_blank,exercise,112,A volume outlives a single ___ restart.,container|node|cluster,0,,,"A volume outlives a single container restart, so the data is still there when the container comes back."
 115,23,multiple_choice,exercise,112,What happens without a volume on restart?,Data lost|Backed up|No change,0,,,"The data is lost. It is not backed up for you, so something does change."
 116,24,true_false,preview,117,A PersistentVolume and a PersistentVolumeClaim are different things.,,true,,,A PersistentVolume is the storage; a PersistentVolumeClaim is a pod's request for it.
-117,24,multiple_choice,main,,What is a PersistentVolumeClaim?,Storage request|The storage|Node name,0,,,"A claim is a request. It is not the storage itself, and it is not a node name."
+117,24,multiple_choice,main,,What is a PersistentVolumeClaim?,Storage request|Physical disk|Disk type,0,,,"A claim is a request. It is not the disk itself, and not a type of disk."
 118,24,true_false,exercise,117,A PersistentVolume is storage that already exists.,,true,,,"True. A PersistentVolume is a piece of storage that already exists in the cluster, waiting to be claimed."
 119,24,select_blank,exercise,117,A pod asks for storage with a ___.,Claim|Volume|Secret,0,,,"A pod asks for storage with a PersistentVolumeClaim, which Kubernetes matches to a PersistentVolume."
-120,24,multiple_choice,exercise,117,What two ideas does PV/PVC keep separate?,"Storage, request|Pods, nodes|Images, tags",0,,,"The PV is the storage and the PVC is the request. Pods, nodes, images and tags are other ideas."
+120,24,multiple_choice,exercise,117,What two ideas does PV/PVC keep separate?,"Storage, request|Compute, network|Image, container",0,,,The PV is the storage and the PVC is the request. The other pairs are different ideas.
 121,25,true_false,preview,122,A StorageClass creates storage when a claim needs it.,,true,,,"The StorageClass monitors for a PersistentVolumeClaim (PVC), which signals that a user needs storage, triggering the automatic provisioning process."
 122,25,multiple_choice,main,,What does a StorageClass let Kubernetes avoid?,Manual setup|Using claims|Using volumes,0,,,It removes manual setup. Claims and volumes are still used.
 123,25,true_false,exercise,122,A StorageClass creates storage automatically on demand.,,true,,,A claim that names the class triggers a new volume.
@@ -136,7 +136,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 131,27,true_false,preview,132,Namespaces let teams share a cluster without colliding.,,true,,,"Namespaces provide logical isolation, ensuring that different teams can deploy services using the same names without them accidentally colliding or interfering with each other."
 132,27,multiple_choice,main,,What does a namespace do?,Splits cluster|Adds nodes|Deletes pods,0,,,It splits a cluster into logical spaces. It does not add nodes or delete pods.
 133,27,true_false,exercise,132,Namespaces let teams share one cluster safely.,,true,,,"This is true because namespaces create a layer of resource and name isolation, allowing multiple independent workloads to coexist safely on the same physical cluster."
-134,27,select_blank,exercise,132,A ___ is a logical space inside a cluster.,namespace|node|volume,0,,,"A namespace is a logical space. A node is a machine, and a volume is storage."
+134,27,select_blank,exercise,132,A ___ is a logical space inside a cluster.,namespace|node pool|volume claim,0,,,"A namespace is a logical space. A node pool is a set of machines, and a volume claim asks for storage."
 135,27,multiple_choice,exercise,132,Who might use separate namespaces?,Diff teams|Diff clusters|Diff clouds,0,,,"Teams share one cluster this way. Separate clusters or clouds are apart already, outside any namespace."
 136,28,true_false,preview,137,Almost every Kubernetes feature builds on labels.,,true,,,"Services, controllers and policies find objects by label."
 137,28,multiple_choice,main,,What does a selector do?,Queries labels|Creates pods|Deletes nodes,0,,,A selector queries labels. It does not create pods or delete nodes.
@@ -189,22 +189,22 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 184,37,select_blank,exercise,182,RBAC grants permissions through ___.,roles|volumes|taints,0,,,"Permissions come through roles. Volumes store data, and taints repel pods."
 185,37,multiple_choice,exercise,182,Who can RBAC apply to?,"Users, accounts|Volumes, images|Pods, containers",0,,,"RBAC grants roles to users and service accounts, not to volumes, images, pods or containers."
 186,38,true_false,preview,187,A ResourceQuota caps a namespace's total resource use.,,true,,,"It sets an absolute cap on the aggregate consumption, meaning it controls the total maximum usage of all specified resources within that namespace."
-187,38,multiple_choice,main,,What does a ResourceQuota cap?,Namespace total|Single pod|One node,0,,,"It caps a namespace total, not a single pod or one node."
+187,38,multiple_choice,main,,What does a ResourceQuota cap?,Namespace total|Single pod|Single container,0,,,"It caps a namespace total, not a single pod or container."
 188,38,true_false,exercise,187,A ResourceQuota can stop one team starving others.,,true,,,"Yes, that's exactly what it does; by setting a hard upper limit on total resource consumption, you ensure no single group can monopolize the cluster."
-189,38,select_blank,exercise,187,A ResourceQuota applies at the ___ level.,namespace|pod|node,0,,,"A ResourceQuota applies to a namespace, not to one pod or one node."
-190,38,multiple_choice,exercise,187,What problem does a ResourceQuota prevent?,Resource hogging|Slow builds|Bad labels,0,,,It stops resource hogging. It does not fix slow builds or bad labels.
+189,38,select_blank,exercise,187,A ResourceQuota applies at the ___ level.,namespace|container|whole node,0,,,"A ResourceQuota applies to a namespace, not to one container or node."
+190,38,multiple_choice,exercise,187,What problem does a ResourceQuota prevent?,Resource hogging|Image bloat|Label mistakes,0,,,It stops resource hogging. It does not fix image bloat or label mistakes.
 191,39,true_false,preview,192,A PodDisruptionBudget limits pods going down at once.,,true,,,"PDBs ensure that during voluntary disruptions, like node maintenance, a minimum number of your application's pods remain running at any given time."
 192,39,multiple_choice,main,,What does a PodDisruptionBudget limit?,Pods down|Node count|Image size,0,,,"It limits pods down during planned work, not node count or image size. PDB is its short name."
 193,39,true_false,exercise,192,Node maintenance is a voluntary disruption.,,true,,,"Node maintenance is voluntary: an administrator starts it for planned upgrades, so it is not an unexpected failure."
-194,39,select_blank,exercise,192,A PodDisruptionBudget protects a workload's ___.,availability|images|labels,0,,,Budgets protect availability by keeping enough pods running while nodes are drained for planned maintenance.
-195,39,multiple_choice,exercise,192,Give an example voluntary disruption.,Node maintenance|A crash|Bad deploy,0,,,Node maintenance is planned. A crash or bad deploy is not an eviction you requested.
+194,39,select_blank,exercise,192,A PodDisruptionBudget protects a workload's ___.,availability|performance|configuration,0,,,Budgets protect availability by keeping enough pods running while nodes are drained for planned maintenance.
+195,39,multiple_choice,exercise,192,Give an example voluntary disruption.,Node maintenance|Hardware crash|Power failure,0,,,Node maintenance is planned. A crash or power failure is not an eviction you requested.
 196,40,true_false,preview,197,Ignoring readiness probes can send traffic to unready pods.,,true,,,"True. Without readiness probes, Kubernetes may send traffic to pods that are still starting or unhealthy."
 197,40,multi_select,main,,Pick common Kubernetes anti-patterns.,No requests|Single replica|Ignoring probes|Using RBAC,0|1|2,,,These look harmless in a demo but hurt under real load. Using RBAC is good practice.
 198,40,true_false,exercise,197,Skipping resource requests is a common anti-pattern.,,true,,,Without requests the scheduler cannot reserve capacity.
 199,40,select_blank,exercise,197,A single ___ risks downtime during updates.,replica|namespace|volume,0,,,"With one replica, losing it takes the app offline."
 200,40,multiple_choice,exercise,197,Why do common anti-patterns look fine in a demo?,Low load|Secure setup|Saves money,0,,,"Low load hides problems. A demo is not proof of a secure setup, and nothing here saves money."
 201,1,multi_select,exercise,2,Which does Kubernetes automate?,Scheduling|Restarting|Scaling|Compiling code,0|1|2,,,"It schedules, restarts and scales. Compiling code happens before the app is released."
-202,1,select_blank,exercise,2,The number of ___ grows past manual babysitting.,containers|servers|users,0,,,"The number of containers grows until managing them by hand is impractical, which is why a tool to coordinate them exists."
+202,1,select_blank,exercise,2,The number of ___ grows past manual babysitting.,containers|developers|end users,0,,,"The number of containers grows until managing them by hand is impractical, which is why a tool to coordinate them exists."
 203,2,match_pairs,exercise,7,Match tools to function.,Docker:Runs one container|Kubernetes:Orchestrates many containers,,,,"Docker runs a single container, while Kubernetes orchestrates many containers across machines."
 204,2,image_choice,exercise,7,Which icon best fits orchestration?,Many boxes:apps-outline|One box:cube-outline|Download:download-outline|Magnifier:search-outline,0,,,"Many boxes suggest coordinating many containers. One box, a download or a search does not."
 205,3,match_pairs,exercise,12,Match each half to its role.,Control plane:Decides what runs|Nodes:Run the workloads,,,,The control plane decides; nodes run the workloads.
@@ -215,7 +215,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 210,5,multiple_choice,exercise,22,Which control-plane part chooses a pod's location?,scheduler|etcd|kubectl,0,,,"The scheduler picks which node hosts a pod. etcd only stores state, and kubectl is just your command-line tool."
 211,6,multi_select,exercise,27,What does the kubelet do?,Start containers|Stop containers|Monitor containers|Schedule pods,0|1|2,,,"The kubelet starts, stops and monitors containers. The scheduler assigns pods to nodes."
 212,6,match_pairs,exercise,27,Match each agent to its role.,Kubelet:Runs on every node|Scheduler:Picks a pod's node,,,,The scheduler picks a node; the kubelet works on each node.
-213,7,select_blank,exercise,32,kubectl talks to the ___.,API server|kubelet|etcd,0,,,"kubectl communicates with the API server, which acts as the central front-end for all cluster operations and resource management."
+213,7,select_blank,exercise,32,kubectl talks to the ___.,API server|scheduler|node agent,0,,,"kubectl communicates with the API server, which acts as the central front-end for all cluster operations and resource management."
 214,7,order,exercise,32,Order the words: list all pods.,kubectl|get|pods,,,,"The correct order is `kubectl get` pods. You start with the tool (kubectl), then specify the action (get), and finally the resource type (pods)."
 215,8,multi_select,exercise,37,Which are true about a pod?,Smallest unit|Many containers|A backup|A cluster,0|1,,,"A pod is the smallest unit you deploy, and it can hold many containers that run together."
 216,8,select_blank,exercise,37,Pod containers share networking and ___.,storage|CPU cores|file names,0,,,"Containers in a pod share networking, so they reach each other on localhost, and can share storage too."
@@ -246,7 +246,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 355,19,true_false,exercise,354,Gateway API succeeds the frozen Ingress API.,,true,,,Ingress still works but gets no new features.
 356,19,select_blank,exercise,354,A ___ defines where traffic enters.,Gateway|Secret|Job,0,,,A Gateway listens for traffic; routes attach to it.
 239,20,multi_select,exercise,97,What does a ConfigMap avoid?,Rebuilding image|Editing code|Running pods|Writing YAML,0|1,,,"You change settings without editing code or rebuilding. Pods still run, and you still write configuration."
-240,20,select_blank,exercise,97,A ConfigMap keeps ___ separate from container images.,configuration|passwords|logs,0,,,"It stores general non-sensitive application settings, keeping your operational configurations separate from the actual code packaged inside the image."
+240,20,select_blank,exercise,97,A ConfigMap keeps ___ separate from container images.,configuration|source code|log history,0,,,"It stores general non-sensitive application settings, keeping your operational configurations separate from the actual code packaged inside the image."
 241,21,multi_select,exercise,102,What might a Secret hold?,Passwords|Tokens|Public config|Container images,0|1,,,"Secrets should hold credentials that grant access, such as passwords and API tokens. Public configuration details or large items like container images belong elsewhere."
 242,21,match_pairs,exercise,102,Match each item to its care level.,"ConfigMap:Plain configuration|Secret:Sensitive values, more care",,,,"This pairing is correct because ConfigMaps are for non-sensitive data, while Secrets provide the necessary security layer for sensitive values that require extra care."
 243,22,multi_select,exercise,107,Which ways to get config into a pod work?,Env variables|Mounted files|Node names|Pod names,0|1,,,Environment variables and mounted files carry config. Node names and pod names do not.
@@ -288,7 +288,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 279,40,match_pairs,exercise,197,Match each mistake to its risk.,No requests:Bad scheduler placement|Single replica:No redundancy|Ignoring probes:Traffic to bad pods,,,,"Each mistake carries a matching risk: no requests gives bad placement, one replica no redundancy, ignored probes bad traffic."
 280,40,select_blank,exercise,197,Common anti-patterns often look fine in a ___.,demo|production cluster|security audit,0,,,"These anti-patterns often look fine in a demo, where load is low and nothing has failed yet."
 281,43,true_false,preview,18,Only the API server talks to etcd directly.,,true,,,True. The API server is the only component that reads or writes etcd directly; everything else asks the API server.
-389,43,true_false,exercise,18,kubectl and Ingress never touch etcd directly.,,true,,,Only the API server does.
+389,43,true_false,exercise,18,kubectl and the kubelet never talk to etcd directly.,,true,,,Only the API server does.
 282,4,true_false,exercise,17,Every cluster request passes through the API server.,,true,,,"Yes, that's right; the API server acts as the central entry point and proxy for every single interaction or request made to the cluster."
 283,4,select_blank,exercise,17,The ___ server is the cluster's single door.,API|etcd|kubelet,0,,,"It has to be the API server because it exposes a consistent, unified interface for all components and users to interact with the cluster state."
 284,35,order,exercise,172,Order a rolling update's steps.,New pods start|Old pods drain|Old pods removed,,,,"New pods start first, then old pods drain, then old pods are removed, so traffic always has somewhere to go."
@@ -304,7 +304,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 298,44,true_false,exercise,291,`docker run` spreads containers across many machines.,,false,,,No. `docker run` starts a container on one machine; orchestration spans many.
 299,1,multiple_choice,exam,,A shop runs 500 containers. It needs:,Kubernetes|Larger images|Local disks,0,,,"At 500 containers, manual management fails; Kubernetes orchestrates them, whereas larger images or local disks cannot."
 300,1,true_false,exam,,Two containers on a laptop need Kubernetes.,,false,,,A couple of containers can be run by hand.
-301,2,multiple_choice,exam,,A server dies. What moves its apps?,Compression|Encryption|Orchestration,2,,,Orchestration restarts work elsewhere. Compression and encryption only change data.
+301,2,multiple_choice,exam,,A server dies. What moves its apps?,Virtualization|Encryption|Orchestration,2,,,Orchestration restarts work elsewhere. Virtualization and encryption do not move apps by themselves.
 302,3,multiple_choice,exam,,The control plane decides:,Work placement|Disk layout|Cloud billing,0,,,It decides placement. Disk layout and cloud billing are outside its role.
 303,3,true_false,exam,,A node chooses where new work goes.,,false,,,The control plane chooses.
 385,3,true_false,exercise,12,A cluster has a control plane and nodes.,,true,,,Those are its two halves.
@@ -322,25 +322,25 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 349,9,true_false,preview,350,A native sidecar is listed under initContainers.,,true,,,"With restartPolicy Always, it keeps running beside the app. Sidecars are helpers beside the app."
 350,9,multiple_choice,main,,Which setting makes a native sidecar?,restartPolicy Always|replicas 2|hostNetwork true,0,,,"restartPolicy Always does it. replicas counts pods, and hostNetwork only changes networking."
 351,9,true_false,exercise,350,A native sidecar starts before the app.,,true,,,"It starts first, then the app containers."
-352,9,select_blank,exercise,350,Native sidecars sit in ___.,initContainers|volumes|services,0,,,They are declared in initContainers.
+352,9,select_blank,exercise,350,Native sidecars sit in ___.,initContainers|sidecarVolumes|serviceAccounts,0,,,They are declared in initContainers.
 312,10,multiple_choice,exam,,No node has room. The pod is:,Failed|Pending|Succeeded,1,,,It waits as Pending. Failed and Succeeded describe finished pods.
 313,15,true_false,exam,,A finished data import Job restarts forever.,,false,,,A Job stops after successful completion.
 314,11,multiple_choice,exam,,A ReplicaSet set to 4 keeps four:,Pods|Nodes|Namespaces,0,,,"A ReplicaSet counts pods, not nodes or namespaces."
 315,35,multiple_choice,exam,,A new release must be undoable. Use:,ReplicaSet|Deployment|Job,1,,,"A Deployment keeps revision history. A bare ReplicaSet does not, and a Job just runs to completion."
 316,13,multiple_choice,exam,,Database pod db-1 is recreated. It keeps:,Its node|Shared disk|Its name,2,,,"A StatefulSet keeps the name and own disk. Its node may change, and disks are not shared."
 317,13,true_false,exam,,Deployment pods keep their names when replaced.,,false,,,Replacements get new names; StatefulSets keep names.
-318,14,multiple_choice,exam,,A DaemonSet on 3 eligible nodes runs:,One|Three|Six,1,,,"One per node gives 3, not one or six."
+318,14,multiple_choice,exam,,A DaemonSet on 3 eligible nodes runs:,One|Three|Nine,1,,,"One per node gives 3, not one or nine."
 319,15,multiple_choice,exam,,A report every Monday: a CronJob starts a:,Deployment|Node|Job,2,,,"It creates a Job, which runs the pod. It never creates a Deployment or node."
-320,23,multiple_choice,exam,,Pods were replaced. Clients still use:,Service address|Old image|Pod IP,0,,,"The Service address is stable. An old image is not an address, and pod IPs change."
+320,23,multiple_choice,exam,,Pods were replaced. Clients still use:,Service address|Deployment revision|Pod IP,0,,,"The Service address is stable. A revision is a version of the app, and pod IPs change."
 321,17,multiple_choice,exam,,Only in-cluster apps may reach this database:,LoadBalancer|ClusterIP|NodePort,1,,,ClusterIP is internal. LoadBalancer and NodePort open it to outsiders.
 322,17,true_false,exam,,"For public access, a cloud shop uses ClusterIP.",,false,,,No. ClusterIP is internal; use a LoadBalancer.
 390,17,true_false,exercise,82,NodePort builds on ClusterIP.,,true,,,A NodePort Service also gets a cluster IP.
-323,18,multiple_choice,exam,,App code calls another app by:,Service name|Node name|Port,0,,,It uses the Service name. A node name or port alone does not find another app.
+323,18,multiple_choice,exam,,App code calls another app by:,Service name|ReplicaSet name|Pod IP,0,,,It uses the Service name. A ReplicaSet name or pod IP is not a stable way to find another app.
 324,24,multiple_choice,exam,,`/pay` and `/shop` go to different apps. Use:,Node|Ingress|Volume,1,,,Ingress routes by path. A node or volume does not route web traffic.
-325,20,multiple_choice,exam,,A log level differs per environment. Use:,Node|Image|ConfigMap,2,,,"A ConfigMap holds it. A new image per environment is wasteful, and node settings do not reach apps."
+325,20,multiple_choice,exam,,A log level differs per environment. Use:,Dockerfile|Image tag|ConfigMap,2,,,A ConfigMap holds it. Putting it in a Dockerfile or image tag means a new image per environment.
 326,21,multiple_choice,exam,,An API token belongs in a:,Secret|ConfigMap|Image,0,,,Secrets are meant for tokens. A ConfigMap or an image does not protect them.
 357,21,true_false,preview,358,Secret values are only base64-encoded by default.,,true,,,"Base64 is encoding, not encryption."
-358,21,multiple_choice,main,,Is base64 the same as encryption?,"No, reversible|Yes, safe|Only etcd",0,,,"Base64 is reversible by anyone. It is not safe, and it is not only about etcd."
+358,21,multiple_choice,main,,Is base64 the same as encryption?,"No, reversible|Yes, encrypted|Only hashed",0,,,Anyone can reverse base64. It is neither encryption nor hashing.
 359,21,true_false,exercise,358,"By default, Secrets sit unencrypted in etcd.",,true,,,Turn on encryption at rest to protect them.
 360,21,multi_select,exercise,358,Which protect Secrets better?,At-rest encryption|Tight access|Base64 again|Longer names,0|1,,,Encrypting stored data and tight access help. Encoding twice or renaming does not.
 327,24,multiple_choice,exam,,An app reads config only from files. Use:,Env variables|Mounted files|Node names,1,,,Mounted files suit it. Env variables or node names are not files it reads.
@@ -353,8 +353,8 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 364,25,select_blank,exercise,362,Keep database disks with ___.,Retain|Delete|Recycle,0,,,Retain keeps them after the claim is gone.
 331,26,multiple_choice,exam,,The scheduler places a pod by its CPU ___.,limit|quota|request,2,,,"The scheduler places by request, not by limit or quota."
 332,26,true_false,exam,,A request caps a container's memory use.,,false,,,The limit caps it; the request reserves it.
-365,26,true_false,preview,366,"Since 1.35, pod resources can change in place.",,true,,,CPU and memory can be resized without replacing the pod.
-366,26,multiple_choice,main,,What happens above a memory limit?,Container OOMKilled|CPU throttled|Pod renamed,0,,,"The container is OOMKilled. CPU throttled applies to CPU limits only, and pods are not renamed."
+365,26,true_false,preview,366,In-place pod resize is stable since Kubernetes 1.35.,,true,,,CPU and memory can be resized without replacing the pod.
+366,26,multiple_choice,main,,What happens above a memory limit?,Container OOMKilled|Container throttled|Node drained,0,,,"The container is OOMKilled. Throttling applies to CPU limits only, and no node is drained."
 367,26,true_false,exercise,366,Too much CPU use gets throttled.,,true,,,"CPU is slowed down, not killed."
 368,26,select_blank,exercise,366,In-place resize changes resources without a new ___.,pod|cluster|namespace,0,,,The same pod keeps running.
 333,27,multiple_choice,exam,,Two teams need `web` in one cluster. Use:,Duplicate clusters|Namespaces|Physical nodes,1,,,Namespaces separate names. Duplicate clusters or physical nodes are unneeded.
@@ -368,15 +368,15 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 339,32,true_false,exam,,A manifest saying 3 replicas lists steps.,,false,,,"It states the goal, not steps."
 340,33,multiple_choice,exam,,Install a ready-made database in one command:,Pod|Node|Chart,2,,,A Helm chart does it. A pod or node is not a package.
 399,33,true_false,exercise,162,A Helm chart holds templates and default values.,,true,,,A chart is a folder of templates and values.
-341,34,multiple_choice,exam,,"Prod needs 5 replicas, no templates:",Layered patches|Helm values|Macros,0,,,"Kustomize patches. Helm values need templates, and macros do not exist there."
+341,34,multiple_choice,exam,,"Prod needs 5 replicas, no templates:",Layered patches|Chart values|Template macros,0,,,Kustomize patches. Chart values and macros need templates.
 393,34,true_false,exercise,167,Kustomize patches plain manifests.,,true,,,No templates are involved.
 342,35,multiple_choice,exam,,No outage during an update needs:,Quotas|Rolling updates|Fewer replicas,1,,,"A rolling update does it. Quotas cap resources, and deleting replicas causes outages."
 343,36,multiple_choice,exam,,Your app printed an error. Read it:,`kubectl apply`|`kubectl get`|`kubectl logs`,2,,,"Use `kubectl logs` for output. `kubectl apply` changes things, and `kubectl get` lists."
 369,36,true_false,preview,370,CrashLoopBackOff means a container keeps crashing.,,true,,,Also check ImagePullBackOff and OOMKilled in pod status.
 370,36,multiple_choice,main,,What does ImagePullBackOff mean?,Pull fails|Keeps crashing|Memory full,0,,,"The image cannot be pulled. A crashing app shows CrashLoopBackOff, and full memory shows OOMKilled."
-371,36,select_blank,exercise,370,A repeatedly crashing container shows ___.,CrashLoopBackOff|Succeeded|Pending,0,,,Kubernetes waits longer before each restart.
+371,36,select_blank,exercise,370,A repeatedly crashing container shows ___.,CrashLoopBackOff|ImagePullBackOff|Pending,0,,,Kubernetes waits longer before each restart. ImagePullBackOff means the image never arrived.
 372,36,select_blank,exercise,370,Exceeding a memory limit shows ___.,OOMKilled|Pending|Evicted,0,,,The container was killed for using too much memory.
-373,36,multiple_choice,exercise,370,A wrong image tag causes:,ImagePullBackOff|OOMKilled|Succeeded,0,,,"The pull fails. OOMKilled is about memory, and Succeeded means finished."
+373,36,multiple_choice,exercise,370,A wrong image tag causes:,ImagePullBackOff|CrashLoopBackOff|OOMKilled,0,,,"The pull fails. CrashLoopBackOff means a started container keeps stopping, and OOMKilled is about memory."
 374,36,true_false,exercise,370,`kubectl logs --previous` shows the crashed run.,,true,,,It reads the earlier container's output.
 375,36,multiple_choice,exercise,370,"With ImagePullBackOff, check first:",Image name|CPU limit|Service port,0,,,Check the image name and registry access. CPU limit and Service port do not affect pulling.
 376,36,true_false,exercise,370,OOMKilled means the image was missing.,,false,,,It means memory ran out.
@@ -387,14 +387,216 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 379,37,select_blank,exercise,378,A ___ grants a role to someone.,RoleBinding|Namespace|Secret,0,,,The binding says who gets the role.
 380,37,true_false,exercise,378,Granting access to Nodes needs a ClusterRole.,,true,,,Nodes belong to no namespace.
 395,37,true_false,exercise,182,RBAC can limit who reads Secrets.,,true,,,Write narrow rules for them.
-345,38,multiple_choice,exam,,One team must not hog memory. Cap:,Label count|Namespace total|Pod names,1,,,"A quota caps the namespace total, not label count or pod names."
+345,38,multiple_choice,exam,,One team must not hog memory. Cap:,Pod labels|Namespace total|Node selectors,1,,,"A quota caps the namespace total, not pod labels or node selectors."
 381,38,true_false,preview,382,A LimitRange sets defaults inside a namespace.,,true,,,"It applies per container or pod, unlike a quota."
-382,38,multiple_choice,main,,What does a LimitRange set?,Container defaults|Node count|Image names,0,,,"It sets container defaults and bounds, not node count or image names."
+382,38,multiple_choice,main,,What does a LimitRange set?,Container defaults|Namespace owners|Node capacity,0,,,"It sets container defaults and bounds, not namespace owners or node capacity."
 383,38,true_false,exercise,382,A LimitRange can add missing requests.,,true,,,Its default requests fill them in.
 384,38,select_blank,exercise,382,A ___ caps the whole namespace.,ResourceQuota|LimitRange|Service,0,,,A quota covers the total; LimitRange covers each container.
-346,39,multiple_choice,exam,,To keep pods up during drains:,CronJob|Service|PodDisruptionBudget,2,,,"The budget does it. A CronJob schedules work, and a Service only routes."
+346,39,multiple_choice,exam,,To keep pods up during drains:,ReplicaSet quota|Headless Service|PodDisruptionBudget,2,,,"The budget does it. A quota caps resources, and a Service only routes."
 396,39,select_blank,exercise,192,A PodDisruptionBudget picks pods with ___.,selectors|volumes|taints,0,,,Selectors match pod labels.
 347,40,true_false,exam,,A pod without a readiness probe gets traffic early.,,true,,,Traffic can arrive before it can answer.
 348,40,multiple_choice,exam,,A shop runs one copy. Risk:,Many updates|Downtime|Extra labels,1,,,One replica means downtime if it fails. Updates and labels are not the risk.
 397,40,true_false,exercise,197,Skipping Kubernetes rollback plans is an anti-pattern.,,true,,,Rollbacks return you to an earlier revision after a bad release.
 398,40,true_false,exercise,197,Tolerations alone never attract pods.,,true,,,Add affinity to attract them.
+400,45,true_false,preview,401,The controller manager runs many control loops.,,true,,,A control loop compares the actual state with the desired state and closes the gap.
+401,45,multiple_choice,main,,What does the controller manager run?,User apps|Control loops|Image builds,1,,,"It runs controllers, the loops that keep actual state close to desired state. Apps run on nodes."
+402,45,multiple_choice,exercise,401,A node stops responding. Who notices?,Image registry|Ingress|Controller manager,2,,,The node controller inside the controller manager watches node health. A registry only stores images.
+403,45,select_blank,exercise,401,A controller compares actual and ___ state.,deleted|desired|cached,1,,,Controllers keep moving the actual state toward the desired state.
+404,45,true_false,preview,405,The cloud controller manager talks to the cloud provider.,,true,,,It keeps cloud-specific logic apart from the rest of the control plane.
+405,45,multiple_choice,main,,What does the cloud controller manager handle?,Pod logs|YAML validation|Cloud resources,2,,,It links the cluster to cloud resources such as load balancers and machines.
+406,45,multiple_choice,exercise,405,A LoadBalancer Service needs one. Who asks?,Cloud controller|Replica controller|Node kubelet,0,,,The cloud controller manager asks the provider for the load balancer.
+407,45,select_blank,exercise,405,A laptop cluster can often run without the ___.,cloud controller|API server|scheduler,2,,,"With no cloud provider, there is nothing for it to talk to."
+408,45,true_false,preview,409,kube-proxy sets up network rules for Services on nodes.,,true,,,Those rules send traffic for a Service to one of its pods.
+409,45,multiple_choice,main,,What does kube-proxy help implement?,Services|Secrets|Volumes,0,,,kube-proxy writes the node's network rules so Service traffic reaches a pod.
+410,45,multiple_choice,exercise,409,Where does kube-proxy usually run?,Control plane|Every node|etcd members,1,,,"Each node needs the rules, so kube-proxy normally runs on every node."
+411,45,select_blank,exercise,409,Service traffic is forwarded to a matching ___.,pod|volume|namespace,0,,,The rules pick one of the pods behind the Service.
+412,45,multiple_choice,exam,,Which part runs the node controller?,kube-proxy|Controller manager|The scheduler,1,,,The controller manager runs the built-in controllers.
+413,45,multiple_choice,exam,,Which part applies Service rules on nodes?,etcd|Scheduler|kube-proxy,2,,,kube-proxy sets up the network rules.
+414,46,true_false,preview,415,Every manifest names an apiVersion and a kind.,,true,,,They say which API the object belongs to and what type it is.
+415,46,multiple_choice,main,,Which field says the object's type?,metadata|kind|spec,1,,,"kind names the type, such as Pod. metadata names the object and spec describes it."
+416,46,select_blank,exercise,415,The desired state goes under ___.,status|kind|spec,2,,,You write spec. Kubernetes reports what is really happening under status.
+417,46,multiple_choice,exercise,415,Who fills in the status field?,Kubernetes|The author|The registry,0,,,The system updates status to show the current state.
+418,46,true_false,preview,419,A kubeconfig file tells kubectl which cluster to use.,,true,,,"It holds cluster addresses, user credentials and contexts."
+419,46,multiple_choice,main,,What is stored in a kubeconfig?,Pod logs|Container images|Cluster access,2,,,"A kubeconfig holds cluster addresses and credentials, grouped into contexts."
+420,46,select_blank,exercise,419,A context pairs a cluster with a ___.,user|volume|label,0,,,"A context joins a cluster, a user and often a namespace."
+421,46,multiple_choice,exercise,419,You want another cluster. Switch the:,Namespace|Context|Node name,1,,,Changing context points kubectl at another cluster without editing commands.
+422,46,multiple_choice,exam,,Where do you write the desired state?,spec|status|metadata,0,,,spec holds what you want.
+423,46,multiple_choice,exam,,Which file holds cluster credentials?,Dockerfile|kubeconfig|Chart,1,,,kubectl reads them from the kubeconfig.
+424,47,true_false,preview,425,Cordon stops new pods from landing on a node.,,true,,,Existing pods keep running. Drain goes further and evicts them.
+425,47,multiple_choice,main,,What does draining a node do?,Adds disks|Renames it|Evicts pods,2,,,"Drain cordons the node and moves its pods away, ready for maintenance."
+426,47,multiple_choice,exercise,425,Block new pods but keep current ones:,drain|cordon|delete,1,,,Cordon only marks the node unschedulable.
+427,47,select_blank,exercise,425,"Before patching a node, you should ___ it.",label|expose|drain,2,,,Draining moves workloads elsewhere and respects PodDisruptionBudgets.
+428,47,true_false,preview,429,A nodeSelector picks nodes by their labels.,,true,,,It is the simplest way to send a pod to certain nodes.
+429,47,multiple_choice,main,,What does a nodeSelector match?,Node labels|Pod names|Image tags,0,,,The pod is placed only on nodes carrying those labels.
+430,47,multiple_choice,exercise,429,A pod needs SSD nodes. Add a:,PodDisruptionBudget|Service|nodeSelector,2,,,"Label the SSD nodes, then select that label."
+431,47,multiple_choice,exercise,429,No node matches the selector. The pod:,Stays Pending|Runs anywhere|Is deleted,0,,,"The rule is mandatory, so the pod waits."
+432,47,true_false,preview,433,"The scheduler filters nodes first, then scores them.",,true,,,Filtering removes nodes that cannot run the pod. Scoring ranks the rest.
+433,47,multiple_choice,main,,What happens after the scheduler filters nodes?,Draining|Scoring|Building,1,,,The remaining nodes are scored and the highest one wins.
+434,47,multiple_choice,exercise,433,A node lacks enough memory. It is:,Filtered out|Scored highest|Restarted,0,,,Filtering drops nodes that cannot meet the requests.
+435,47,select_blank,exercise,433,Several nodes pass. The best ___ wins.,name|score|age,1,,,Scoring compares the nodes that passed filtering.
+436,47,multiple_choice,exam,,Which command moves pods off a node?,cordon|label|drain,2,,,Drain evicts the pods.
+437,48,true_false,preview,438,Containers share the host's kernel.,,true,,,A virtual machine brings its own guest operating system instead.
+438,48,multiple_choice,main,,What does a virtual machine include?,One process|Guest OS|Shared kernel,1,,,"A virtual machine runs a full guest operating system, so it is heavier."
+439,48,multiple_choice,exercise,438,Which usually starts faster?,Virtual machine|Physical server|Container,2,,,A container skips booting a whole operating system.
+440,48,select_blank,exercise,438,Containers on one host share its ___.,kernel|hostname|processes,0,,,They are isolated processes on the same kernel.
+441,48,true_false,preview,442,Linux cgroups limit how much a container can use.,,true,,,Linux namespaces do the other job: they limit what it can see.
+442,48,multiple_choice,main,,What do cgroups control?,File names|Image tags|Resource use,2,,,cgroups cap CPU and memory for a group of processes.
+443,48,multiple_choice,exercise,442,Which limits what a process sees?,Linux namespaces|Linux cgroups|Image layers,0,,,Namespaces give a process its own view of processes and network.
+444,48,select_blank,exercise,442,A memory limit is enforced using ___.,DNS|cgroups|Labels,1,,,The kernel's cgroups enforce the limit.
+445,48,true_false,preview,446,OCI defines open standards for container images and runtimes.,,true,,,So an image built by one tool can run in another.
+446,48,multiple_choice,main,,What does CRI connect?,"Kubelet, runtime|Pods, Services|Nodes, clouds",0,,,The Container Runtime Interface is how the kubelet talks to a container runtime.
+447,48,multiple_choice,exercise,446,Which standard covers image format?,CSI|OCI|CNI,1,,,OCI defines image and runtime formats. CSI is storage and CNI is networking.
+448,48,multiple_choice,exercise,446,Pick a CRI runtime.,Prometheus|Helm|containerd,2,,,containerd and CRI-O implement CRI.
+449,48,true_false,preview,450,A registry stores container images for nodes to pull.,,true,,,Nodes download the image before starting the container.
+450,48,multiple_choice,main,,What can an image tag do later?,Become digests|Move elsewhere|Lock contents,1,,,A tag can be moved to another image. A digest always means the same content.
+451,48,multiple_choice,exercise,450,Which pins exact image content?,Version tag|Image name|Digest,2,,,"A digest is computed from the content, so it cannot drift."
+452,48,select_blank,exercise,450,Nodes pull images from a ___.,registry|ConfigMap|kubeconfig,0,,,A registry is the store for images.
+453,48,multiple_choice,exam,,Which kernel feature limits memory?,Namespaces|Labels|cgroups,2,,,cgroups enforce limits.
+454,48,multiple_choice,exam,,Which interface does the kubelet use?,CRI|CSI|OCI,0,,,CRI connects the kubelet and runtime.
+455,49,true_false,preview,456,Every pod gets its own IP address.,,true,,,Pods can reach each other across nodes without address translation.
+456,49,multiple_choice,main,,What sets up pod networking?,CSI driver|CNI plugin|Helm chart,1,,,A plugin following the Container Network Interface builds the pod network.
+457,49,select_blank,exercise,456,CNI stands for Container Network ___.,Interface|Integration|Instruction,0,,,It is a standard between runtimes and network plugins.
+458,49,select_blank,exercise,456,Containers in one pod talk via ___.,a registry|localhost|an Ingress,1,,,"They share one network, so localhost works."
+459,49,true_false,preview,460,A NetworkPolicy restricts which traffic pods may use.,,true,,,"Without any policy, pods accept traffic from everywhere."
+460,49,multiple_choice,main,,"Default pod traffic, without policies, is:",Blocked|Encrypted|Allowed,2,,,All traffic is allowed until a NetworkPolicy selects a pod.
+461,49,multiple_choice,exercise,460,Only the API may reach the database. Use:,ResourceQuota|NetworkPolicy|ConfigMap,1,,,A NetworkPolicy allows only the chosen sources.
+462,49,select_blank,exercise,460,A policy needs a network plugin that ___ it.,renames|compiles|enforces,2,,,"If the plugin ignores policies, they have no effect."
+463,49,true_false,preview,464,A headless Service has no cluster IP.,,true,,,It is written as clusterIP set to None.
+464,49,multiple_choice,main,,What does headless Service DNS return?,Pod IPs|Node names|One address,0,,,DNS returns the pods' own addresses instead of one virtual address.
+465,49,multiple_choice,exercise,464,StatefulSet pods need individual names. Use:,LoadBalancer|NodePort Service|Headless Service,2,,,A headless Service gives each StatefulSet pod its own DNS name.
+466,49,select_blank,exercise,464,Headless means clusterIP is ___.,None|Public|Random,0,,,No virtual IP is allocated.
+467,49,true_false,preview,468,A service mesh manages traffic between services.,,true,,,It adds security and visibility without changing application code.
+468,49,multiple_choice,main,,What can a mesh encrypt automatically?,Source code|Service traffic|Node disks,1,,,Meshes such as Istio and Linkerd use mutual TLS (mTLS) between services.
+469,49,select_blank,exercise,468,Mutual TLS means both sides show ___.,certificates|passwords|API tokens,0,,,Each side proves its identity with a certificate.
+470,49,multiple_choice,exercise,468,Need traffic splitting and retries? Consider a:,DaemonSet|Service mesh|ResourceQuota,1,,,A mesh controls traffic between services.
+471,49,multiple_choice,exam,,Which object restricts pod traffic?,Ingress|RoleBinding|NetworkPolicy,2,,,NetworkPolicy limits connections.
+472,49,multiple_choice,exam,,Which plugin gives pods network access?,CSI|CNI|CRI,1,,,CNI plugins build the pod network.
+473,50,true_false,preview,474,"The API server authenticates, authorizes, then runs admission.",,true,,,All three gates pass before an object is saved.
+474,50,multiple_choice,main,,Which step checks permissions?,Authentication|Scheduling|Authorization,2,,,"Authorization, often RBAC, asks what you may do. Authentication asks who you are, and admission control checks the object afterwards."
+475,50,multiple_choice,exercise,474,Which step proves who you are?,Authentication|Authorization|Admission,0,,,Authentication establishes identity.
+476,50,multiple_choice,exercise,474,Which step can change or reject objects?,Authentication|DNS lookup|Admission control,2,,,Admission controllers run after authorization and before saving.
+477,50,true_false,preview,478,A ServiceAccount is an identity for pods.,,true,,,People are users. Processes inside pods use ServiceAccounts.
+478,50,multiple_choice,main,,Who typically uses a ServiceAccount?,A pod|A registry|A volume,0,,,"Code in a pod uses it to call the API. Following least privilege, give it only what it needs."
+479,50,select_blank,exercise,478,Give an app API rights: bind its ___.,ConfigMap|ServiceAccount|nodeSelector,1,,,A RoleBinding grants a role to the ServiceAccount.
+480,50,select_blank,exercise,478,Least privilege means granting only ___ rights.,needed|admin|public,0,,,Give each identity only what it needs.
+481,50,true_false,preview,482,A securityContext sets a pod's security options.,,true,,,"It can force a non-root user, for example."
+482,50,multiple_choice,main,,Which setting blocks running as root?,replicas|runAsNonRoot|restartPolicy,1,,,runAsNonRoot set to true makes Kubernetes refuse a root container.
+483,50,multiple_choice,exercise,482,Where do you drop Linux capabilities?,ConfigMap|ServiceAccount|securityContext,2,,,Capabilities are adjusted in the securityContext.
+484,50,select_blank,exercise,482,A read-only root filesystem limits ___.,replicas|tampering|DNS names,1,,,An attacker cannot easily change files inside the container.
+485,50,true_false,preview,486,Pod Security Standards define three security levels.,,true,,,"They are Privileged, Baseline and Restricted."
+486,50,multiple_choice,main,,Which level is the strictest?,Baseline|Privileged|Restricted,2,,,"Pod Security Admission can enforce it. Restricted follows hardening practice, while Privileged has no limits."
+487,50,select_blank,exercise,486,Levels are enforced per ___.,namespace|container image|node,0,,,Pod Security Admission reads labels on the namespace.
+488,50,multiple_choice,exercise,486,Which level applies no restrictions?,Baseline|Restricted|Privileged,2,,,Privileged is meant for trusted system workloads.
+489,50,true_false,preview,490,Image scanning finds known vulnerabilities in images.,,true,,,"Scan during the build and again later, as new flaws appear."
+490,50,multiple_choice,main,,What does image scanning report?,Known flaws|Slow queries|Free nodes,0,,,It compares image contents with lists of known vulnerabilities.
+491,50,select_blank,exercise,490,A smaller base image lowers ___.,replica count|attack surface|DNS traffic,1,,,Fewer packages mean fewer things that can be flawed.
+492,50,multiple_choice,exercise,490,Best time for a first scan:,During build|After breach|Never,0,,,Catching a flaw before release is cheapest.
+493,50,multiple_choice,exam,,Which identity does a pod use?,kubeconfig user|ServiceAccount|Node name,1,,,Pods use ServiceAccounts.
+494,50,multiple_choice,exam,,Which Pod Security level is strictest?,Baseline|Privileged|Restricted,2,,,Restricted has the tightest rules.
+495,51,true_false,preview,496,CSI lets storage vendors plug into Kubernetes.,,true,,,CSI stands for Container Storage Interface.
+496,51,multiple_choice,main,,What does a CSI driver provide?,Networking|Storage|Scheduling,1,,,A CSI driver lets Kubernetes create and attach a vendor's storage.
+497,51,multiple_choice,exercise,496,Which interface is for storage?,CNI|CRI|CSI,2,,,CNI is networking and CRI is the container runtime.
+498,51,select_blank,exercise,496,A new disk vendor ships a CSI ___.,driver|registry|namespace,0,,,"The driver runs in the cluster, outside core Kubernetes."
+499,51,true_false,preview,500,An access mode says how a volume can be mounted.,,true,,,It limits which nodes or pods may use the volume.
+500,51,multiple_choice,main,,Which mode allows many writing nodes?,ReadWriteOnce|ReadOnlyMany|ReadWriteMany,2,,,ReadWriteMany lets many nodes read and write.
+501,51,select_blank,exercise,500,ReadWriteOnce allows writing from one ___.,node|cluster|namespace,0,,,One node can mount it for reading and writing.
+502,51,multiple_choice,exercise,500,Many nodes only read. Choose:,ReadWriteOnce|ReadOnlyMany|Retain,1,,,ReadOnlyMany allows read access from many nodes.
+503,51,true_false,preview,504,An emptyDir volume lives as long as its pod.,,true,,,It survives a container restart but not pod removal.
+504,51,multiple_choice,main,,When is emptyDir data deleted?,Pod removed|Container restarts|Image updates,0,,,Removing the pod from its node deletes the data.
+505,51,multiple_choice,exercise,504,Two containers share scratch files. Use:,Secret|emptyDir|NodePort,1,,,Both containers can mount the same emptyDir.
+506,51,select_blank,exercise,504,emptyDir is unsuitable for a ___.,cache|temp file|database,2,,,Important data needs a PersistentVolume.
+507,51,multiple_choice,exam,,Which standard do storage drivers follow?,CNI|CSI|OCI,1,,,CSI is the storage interface.
+508,52,true_false,preview,509,kubectl exec runs a command inside a container.,,true,,,It is useful for checking files or network from inside.
+509,52,multiple_choice,main,,Which command opens a shell inside?,kubectl apply|kubectl scale|kubectl exec,2,,,kubectl exec runs a command in a running container.
+510,52,multiple_choice,exercise,509,Check DNS from inside a pod with:,exec|delete|drain,0,,,Run a lookup command inside the container.
+511,52,select_blank,exercise,509,exec needs the container to be ___.,deleted|pending|running,2,,,You cannot run commands in a container that is not running.
+512,52,true_false,preview,513,An ephemeral container is added for debugging.,,true,,,kubectl debug can attach one to a running pod.
+513,52,multiple_choice,main,,The image has no shell. Use:,kubectl debug|kubectl apply|kubectl expose,0,,,A debug container brings its own tools into the pod.
+514,52,select_blank,exercise,513,An ephemeral container is meant to be ___.,permanent|temporary|replicated,1,,,"It is for troubleshooting, not for serving traffic."
+515,52,multiple_choice,exercise,513,Which command adds a debug container?,kubectl debug|kubectl rollout|kubectl label,0,,,kubectl debug attaches an ephemeral container.
+516,52,true_false,preview,517,Port forwarding reaches a pod from your computer.,,true,,,kubectl port-forward opens a temporary local tunnel.
+517,52,multiple_choice,main,,Which command tests a pod locally?,cordon|port-forward|taint,1,,,kubectl port-forward connects a local port to the pod. Events and Service endpoints are other debugging clues.
+518,52,multiple_choice,exercise,517,Why a pod was not scheduled? Read:,Image layers|Kubeconfig|Events,2,,,"kubectl describe shows events, including scheduling failures."
+519,52,select_blank,exercise,517,A Service has no endpoints. Check its ___.,node name|selector|image tag,1,,,A selector that matches no ready pod leaves the Service empty.
+520,52,multiple_choice,exam,,Which command runs inside a container?,kubectl top|kubectl cordon|kubectl exec,2,,,exec runs a command inside.
+521,53,true_false,preview,522,Continuous integration builds and tests each change early.,,true,,,"Small changes are merged often, so problems surface quickly."
+522,53,multiple_choice,main,,What does continuous deployment do automatically?,Releases changes|Writes code|Buys hardware,0,,,Every change passing the pipeline goes to production. Continuous delivery stops one step earlier.
+523,53,select_blank,exercise,522,CI mainly ___ each merged change.,tests|releases|monitors,2,,,The pipeline builds and tests the code.
+524,53,select_blank,exercise,522,Continuous delivery keeps code always ___.,releasable|released|manual,0,,,A person may still approve the final release.
+525,53,true_false,preview,526,GitOps keeps the desired state in Git.,,true,,,An agent in the cluster keeps the cluster matching it.
+526,53,multiple_choice,main,,"In GitOps, what is the source of truth?",Live cluster|Git repository|Engineer laptop,1,,,"Changes are commits. Argo CD or Flux applies them and reports drift, where the cluster differs from Git."
+527,53,multiple_choice,exercise,526,Name a GitOps tool.,Argo CD|Prometheus|containerd,0,,,Argo CD and Flux are GitOps tools.
+528,53,multiple_choice,exercise,526,Someone edits the cluster by hand. GitOps:,Adopts it|Flags drift|Ignores it,1,,,The agent sees the difference and can restore the Git version.
+529,53,true_false,preview,530,A canary release sends a few users the new version.,,true,,,"If it looks healthy, more traffic follows."
+530,53,multiple_choice,main,,Which strategy switches between two environments?,Canary|Recreate|Blue-green,2,,,Blue-green runs both versions and switches traffic at once.
+531,53,multiple_choice,exercise,530,Which strategy causes downtime?,Canary|Recreate|Rolling update,1,,,Recreate stops all old pods before starting new ones.
+532,53,multiple_choice,exercise,530,Test on 5% of users first:,Blue-green|Recreate|Canary,2,,,A canary limits the damage of a bad release.
+533,53,multiple_choice,exam,,Which practice treats Git as truth?,GitOps|Serverless|FinOps,0,,,GitOps applies what Git says.
+534,53,multiple_choice,exam,,Which release tests on few users first?,Recreate|Blue-green|Canary,2,,,A canary starts small.
+535,54,true_false,preview,536,"Metrics, logs and traces are observability signals.",,true,,,Together they help you ask why a system behaves as it does.
+536,54,multiple_choice,main,,Which signal follows one request's path?,Trace|Metric|Log line,0,,,A trace records a request across services.
+537,54,select_blank,exercise,536,Numbers measured over time are ___.,traces|metrics|manifests,1,,,A metric is a number such as request rate.
+538,54,select_blank,exercise,536,A timestamped text event is a ___.,log|trace|quota,0,,,Logs record individual events.
+539,54,true_false,preview,540,Prometheus collects and stores metrics.,,true,,,It usually pulls them from targets at regular intervals.
+540,54,multiple_choice,main,,How does Prometheus usually get metrics?,Email alerts|Scraping|Reading etcd,1,,,"It scrapes each target. PromQL queries the data, Grafana charts it, and Alertmanager sends alerts."
+541,54,multiple_choice,exercise,540,Which tool draws dashboards?,etcd|containerd|Grafana,2,,,Grafana visualizes data from Prometheus and other sources.
+542,54,select_blank,exercise,540,Prometheus queries are written in ___.,YAML|PromQL|SQL,1,,,PromQL is its query language.
+543,54,true_false,preview,544,OpenTelemetry is a vendor-neutral standard for telemetry.,,true,,,Telemetry means the signals an application sends out.
+544,54,multiple_choice,main,,What does Jaeger help you view?,Secrets|Quotas|Traces,2,,,Jaeger stores and shows distributed traces.
+545,54,multiple_choice,exercise,544,Which standard instruments application code?,OpenTelemetry|Kustomize|Gateway API,0,,,"It offers APIs, SDKs and a Collector."
+546,54,select_blank,exercise,544,OpenTelemetry avoids lock-in to one ___.,language|node|vendor,2,,,The data can be sent to different backends.
+547,54,true_false,preview,548,Fluent Bit collects and forwards logs.,,true,,,"It is often run as a DaemonSet, one per node."
+548,54,multiple_choice,main,,What does Metrics Server feed?,Autoscaling|Image builds|DNS records,0,,,It supplies current CPU and memory to HPA and kubectl top.
+549,54,select_blank,exercise,548,Logs from every node: use a ___.,CronJob|DaemonSet|Secret,1,,,One collector per node reads local logs.
+550,54,select_blank,exercise,548,Metrics Server is not for ___ history.,long-term|current|CPU,0,,,It keeps only recent values. Use Prometheus for history.
+551,54,true_false,preview,552,An SLO is a target for service quality.,,true,,,An SLI is the measurement compared with that target.
+552,54,multiple_choice,main,,Which one is the measured value?,SLO|SLI|SLA,1,,,"The indicator is measured, and the objective is its target."
+553,54,select_blank,exercise,552,99.9% of requests succeed is an ___.,SLI|API|SLO,2,,,It states a target.
+554,54,select_blank,exercise,552,An SLA is an agreement with ___.,no penalty|consequences|no targets,1,,,Missing an SLA usually has a penalty.
+555,54,multiple_choice,exam,,Which tool scrapes metrics?,Jaeger|Fluent Bit|Prometheus,2,,,Prometheus scrapes targets.
+556,54,multiple_choice,exam,,Which signal shows a request's path?,Trace|Metric|Alert,0,,,Traces follow one request.
+557,54,multiple_choice,exam,,What is the target value called?,SLI|SLA|SLO,2,,,The objective is the target.
+558,55,true_false,preview,559,Cloud native apps are built to scale and recover.,,true,,,"They often use containers, microservices and declarative APIs."
+559,55,multiple_choice,main,,What is a microservice?,Small service|Tiny server|Short script,0,,,"A small, independently deployable service. Microservices are loosely coupled, unlike one large monolith."
+560,55,select_blank,exercise,559,Services that change independently are ___ coupled.,tightly|loosely|never,1,,,Loose coupling lets teams release on their own.
+561,55,select_blank,exercise,559,One big deployable application is a ___.,monolith|sidecar|mesh,0,,,A monolith ships as one unit.
+562,55,true_false,preview,563,"Immutable infrastructure is replaced, not patched in place.",,true,,,You build a new version and swap it in.
+563,55,multiple_choice,main,,A server needs an update. Immutable practice:,Edit it|Replace it|Ignore it,1,,,Replacing avoids hidden differences between machines.
+564,55,select_blank,exercise,563,Immutable infrastructure reduces configuration ___.,scale|cost tags|drift,2,,,Immutable infrastructure means nothing is changed by hand after release.
+565,55,select_blank,exercise,563,Containers follow this by shipping new ___.,passwords|images|clusters,1,,,A change means a new image.
+566,55,true_false,preview,567,Serverless hides server management from developers.,,true,,,"Servers still exist, but the platform runs them."
+567,55,multiple_choice,main,,Which project brings serverless to Kubernetes?,etcd|Kustomize|Knative,2,,,Knative runs and scales request-driven workloads.
+568,55,select_blank,exercise,567,Serverless platforms can scale idle apps to ___.,zero|one|two,0,,,No requests can mean no running copies.
+569,55,select_blank,exercise,567,"In serverless, billing often follows ___.",node count|usage|team size,2,,,You mostly pay for what runs.
+570,55,true_false,preview,571,"HPA adds pods, while VPA resizes them.",,true,,,Cluster Autoscaler changes the number of nodes.
+571,55,multiple_choice,main,,Pods are Pending for capacity. Which adds nodes?,Cluster Autoscaler|VPA|HPA,0,,,"It adds nodes when pods cannot be scheduled. VPA resizes pods, and KEDA scales on events."
+572,55,multiple_choice,exercise,571,Which adjusts a pod's requests?,HPA|VPA|KEDA,1,,,The Vertical Pod Autoscaler recommends or sets requests.
+573,55,select_blank,exercise,571,Scale on queue length with ___.,KEDA|CoreDNS|Kustomize,0,,,KEDA scales workloads from event sources.
+574,55,true_false,preview,575,FinOps brings cost awareness to engineering teams.,,true,,,Teams see what they spend and adjust together.
+575,55,multiple_choice,main,,Oversized requests mainly waste:,Network ports|Paid capacity|Image layers,1,,,Reserved but unused capacity still costs money. Rightsizing lowers requests to match real use.
+576,55,select_blank,exercise,575,FinOps is a shared ___ practice.,testing|naming|cost,2,,,"Engineers, finance and business work together."
+577,55,select_blank,exercise,575,Setting requests near real use is ___.,draining|rightsizing|tainting,1,,,It cuts waste without starving the app.
+578,55,multiple_choice,exam,,Which autoscaler adds nodes?,Horizontal Autoscaler|VPA|Cluster Autoscaler,2,,,It grows the node pool.
+579,55,multiple_choice,exam,,Replace instead of patching is called:,Immutability|Elasticity|Federation,0,,,Immutable infrastructure is replaced.
+580,56,true_false,preview,581,The CNCF hosts Kubernetes and many other projects.,,true,,,It is part of the Linux Foundation.
+581,56,multiple_choice,main,,CNCF is part of which organization?,Apache Foundation|Eclipse Foundation|Linux Foundation,2,,,CNCF sits under the Linux Foundation. Its Technical Oversight Committee (TOC) guides the projects.
+582,56,select_blank,exercise,581,CNCF gives projects a neutral ___.,home|price|license fee,0,,,No single company owns a CNCF project.
+583,56,select_blank,exercise,581,CNCF's technical vision is set by the ___.,Governing Board|TOC|SIG Docs,1,,,The Technical Oversight Committee guides projects.
+584,56,true_false,preview,585,CNCF projects start in Sandbox before maturing.,,true,,,"The levels are Sandbox, Incubating and Graduated."
+585,56,multiple_choice,main,,Which CNCF level is the most mature?,Graduated|Incubating|Sandbox,0,,,Graduated projects show wide adoption and strong governance.
+586,56,multiple_choice,exercise,585,Which level is for early experiments?,Graduated|Sandbox|Incubating,1,,,Sandbox is the entry level.
+587,56,multiple_choice,exercise,585,Level between Sandbox and Graduated:,Archived|Stable|Incubating,2,,,Incubating projects are growing in real use.
+588,56,true_false,preview,589,Kubernetes work is organized in Special Interest Groups.,,true,,,"Each SIG owns an area, such as networking."
+589,56,multiple_choice,main,,What proposes a big Kubernetes change?,SLO|KEP|CSI,1,,,A Kubernetes Enhancement Proposal describes the change for review.
+590,56,multiple_choice,exercise,589,Who owns an area of Kubernetes?,One company|The kubelet|A SIG,2,,,Special Interest Groups are open to contributors.
+591,56,select_blank,exercise,589,Kubernetes ships about three minor ___ yearly.,releases|rewrites|forks,0,,,A new minor release arrives roughly every four months.
+592,56,true_false,preview,593,SREs apply software engineering to reliability.,,true,,,Platform engineers build self-service tools for developers.
+593,56,multiple_choice,main,,Who builds an internal developer platform?,End users|Security auditors|Platform engineers,2,,,"They give developers self-service paths, which builds on DevOps practice."
+594,56,select_blank,exercise,593,SRE stands for Site Reliability ___.,Engineering|Environment|Execution,0,,,The role focuses on keeping services reliable.
+595,56,select_blank,exercise,593,DevOps joins development and ___.,security|operations|support,1,,,The two share responsibility for delivery.
+596,56,multiple_choice,exam,,Which CNCF level comes first?,Sandbox|Incubating|Graduated,0,,,Projects enter at Sandbox.
+597,56,multiple_choice,exam,,What does a SIG own?,A region|One area|A company,1,,,Each SIG owns an area.
+598,9,true_false,preview,599,An init container finishes before the app starts.,,true,,,"It does a setup step, ends, and then the app containers start."
+599,9,multiple_choice,main,,What is an init container for?,Setup first|Serving traffic|Crash debugging,0,,,"It prepares things first, such as waiting for a database. Sidecars and debug containers serve other purposes."
+600,9,true_false,exercise,599,A plain init container keeps running beside the app.,,false,,,"It must finish first. Only a native sidecar, with restartPolicy Always, keeps running."
+601,9,select_blank,exercise,599,Several init containers run ___.,in order|in parallel|per node,0,,,Each must succeed before the next one starts.

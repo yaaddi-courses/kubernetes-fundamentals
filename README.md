@@ -6,6 +6,14 @@ Part of the [Yaaddi](https://github.com/yaaddi-courses) course catalog — a
 spaced-repetition flashcard course, ready to build and validate with the
 standard Yaaddi course tooling.
 
+## Simulated exams
+
+`source/mocks/` holds 10 simulated exams for the KCNA (Kubernetes and Cloud Native Associate): 60 questions,
+90 minutes, pass at 45. Domain weights (44/28/16/12) are from the CNCF curriculum, checked in December 2026.
+The questions are original, not real exam questions. Exam rules change, so check the official
+[KCNA page](https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/).
+This is study help, not an official or endorsed product. [Terms of Use](https://courses.yaaddi.com/terms/).
+
 ## Structure
 
 - `meta.json` — course metadata (title, description, cover image, version)
